@@ -26,4 +26,4 @@ All of the results will be in the output directory that is specified in the conf
 
 **ON NAMING RESULTS**
 
-Try to give the results and output directory descriptive identifiers that can be easily distinguished between runs. In the example above, there is some minimal information used to name the output where the species, run parameters for calculating pairwise matches, and the number of sequence reads all are used to name the results.
+Try to give the results and output directory descriptive identifiers that can be easily distinguished between runs. In the example above, there is some minimal information used to name the output where the species name, run parameters for calculating pairwise matches, and the number of sequence reads are used to describe the results.
