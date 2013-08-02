@@ -6,6 +6,9 @@ Here is a simple script to sample your data with Transposome (let's call it samp
 
     #!/usr/bin/env perl
 
+    use strict;
+    use warnings;
+
     my $usage = "$0 seqfile.fas num > seqfile_sampled.fas\n";
     my $infile = shift or die $usage;
     my $sample_size = shift or die $usage;
