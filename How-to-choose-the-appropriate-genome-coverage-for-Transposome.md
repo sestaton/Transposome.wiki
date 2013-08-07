@@ -1,6 +1,6 @@
 An important consideration for annotating repeats with any method is choosing the appropriate level of genome coverage. In many cases, as with non-model species, you won't know the genome size, and that's okay as long as you have an ample number of reads to sample (i.e., a few hundred thousand). 
 
-As the graphs show, it isn't necessary to run `transposome` with something like 10X or even 1X coverage, so it is crucial to down sample your data. This will make `transposome` run much faster and save you some major issues because very complex genomes will you eat up all your computer's memory, no matter how much you have available. This is an issue in the Community clustering code, and I'm looking into that issue (technically, the program won't use all the memory, it just can't allocate it).
+As the graphs show, it isn't necessary to run `transposome` with something like 10X or even 1X coverage, so it is crucial to down sample your data. This will make `transposome` run much faster and save you some major issues because very complex genomes will you eat up all your computer's memory (if your coverage is too high), no matter how much you have available. This is an issue in the Community clustering code, and I'm looking into that issue (technically, the program won't use all the memory, it just can't allocate it).
 
 Here is a simple script to sample your data with Transposome (let's call it sample.pl):
 
