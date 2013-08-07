@@ -20,3 +20,7 @@ For example, if you want 500,000 sequences from the file *myseqs.fas*, you could
     $ perl sample.pl myseqs.fas 500000 > myseqs_500k.fas
 
 The file *myseqs_500k.fas* would then contain 500,000 sequences randomly sampled, with equal probability, from you input file
+
+You could also accomplish the same with a one-liner. Here is an example:
+
+    $ perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => \*STDIN, sample_size => 500_000, no_store = 1)->sample_seq' < myseqs.fas > myseqs_500k.fas
