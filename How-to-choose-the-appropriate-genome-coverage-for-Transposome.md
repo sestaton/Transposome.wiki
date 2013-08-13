@@ -24,3 +24,14 @@ The file *myseqs_500k.fas* would then contain 500,000 sequences randomly sampled
 You could also accomplish the same with a one-liner. Here is an example:
 
     $ perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs.fas > myseqs_500k.fas
+
+**Working with paired-end data**
+Transposome works best with paired-end sequence data, so you need to sample each pair separately and then interleave them. For example,
+
+    $ perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs_1.fas > myseqs_500k_1.fas
+
+and
+
+    $ perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs_2.fas > myseqs_500k_2.fas
+
+Then, interleave the two files (as you would for assembly) and specify the name of the file in the Transposome configuration (or during object construction, if you are writing you own code).
