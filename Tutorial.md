@@ -26,7 +26,16 @@ for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
 ```
 
 
-### Working with mgblast reports
+### Sorting pairwise matches to graph edges
+
+```perl
+my $blast_res = Transposome::PairFinder->new( file              => $blastdb,  
+                                              dir               => $config->{output_directory},
+                                              in_memory         => $config->{in_memory},
+                                              percent_identity  => $config->{percent_identity},
+                                              fraction_coverage => $config->{fraction_coverage} );
+```
+
 
 
 ### Annotating clusters
