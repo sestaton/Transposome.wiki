@@ -2,6 +2,7 @@ This guide is aimed at helping people to add or modify methods in Transposome. I
 
 Transposome uses an object system for Perl 5 called [Moose](http://moose.iinteractive.com/). In order to dig into the guts of Transposome, you need to at least scratch the surface of how Moose works. I recommend reading the [Moose manual](http://search.cpan.org/dist/Moose/lib/Moose/Manual.pod) followed by the [Moose cookbook](http://search.cpan.org/dist/Moose/lib/Moose/Cookbook.pod). Moose is actually built on top of [Class::MOP](http://search.cpan.org/~ether/Moose-2.1005/lib/Class/MOP.pm) and this module provides the Meta Object Protocol (MOP) for Moose. This is one of the most powerful features because it provides an easy way to introspect your classes. For example, here is an easy way to get all the methods of a class through from the MOP:
 
+startinline
 ```perl
     #!/usr/bin/env perl                                                                                                                                                    
 
