@@ -52,6 +52,8 @@ If, for example, you have a library of custom LTR retrotransposons for your spec
 
 This could now be added to the RepBase database as follows: 
 
+```bash
     cat your_repeats.fasta RepBase.fasta | sed 's/-/_/g;s/*/_/g' > custom_repeat_library.fasta
+```
 
  and given to Transposome as your repeat database. The `sed` command is important, as RepBase identifiers by default will cause problems with BLAST+.
