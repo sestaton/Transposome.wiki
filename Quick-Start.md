@@ -29,3 +29,6 @@ All of the results will be in the output directory that is specified in the conf
 
 Try to give the results and output directory descriptive identifiers that can be easily distinguished between runs. In the example above, there is some minimal information used to name the output where the species name, run parameters for calculating pairwise matches, and the number of sequence reads are used to describe the results.
 
+**FURTHER READING**
+
+See the section on [setting the appropriate thread level](https://github.com/sestaton/Transposome/wiki/Choosing-the-appropriate-thread-level) for how to choose the optimal values for the `thread`, `cpu`, and `sequence_num` entries in the configuration file.
