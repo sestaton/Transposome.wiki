@@ -10,10 +10,12 @@ My goal in developing Transposome was to allow users to develop custom analysis 
 use strict;
 use warnings;
 
-my $usage = "$0 seqfile.fas num > seqfile_sampled.fas\n";
+my $usage = "$0 seqfile.fas\n";
 my $infile = shift or die $usage;
-my $sample_size = shift or die $usage;
-my $sequtil = Transposome::SeqUtil->new( file => $infile, sample_size => $sample_size , no_store => 1);
+
+for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
+
+    my $sequtil = Transposome::SeqUtil->new( file => $infile, sample_size => $sample_size , no_store => 1);
 $sequtil->sample_seq;
 ```
 
