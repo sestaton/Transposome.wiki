@@ -5,21 +5,21 @@ As the graphs show, it isn't necessary to run `transposome` with something like 
 Here is a simple script to sample your data with Transposome (let's call it sample.pl):
 
 ```perl
-    #!/usr/bin/env perl
+#!/usr/bin/env perl
 
-    use strict;
-    use warnings;
+use strict;
+use warnings;
 
-    my $usage = "$0 seqfile.fas num > seqfile_sampled.fas\n";
-    my $infile = shift or die $usage;
-    my $sample_size = shift or die $usage;
-    my $sequtil = Transposome::SeqUtil->new( file => $infile, sample_size => $sample_size , no_store => 1);
-    $sequtil->sample_seq;
+my $usage = "$0 seqfile.fas num > seqfile_sampled.fas\n";
+my $infile = shift or die $usage;
+my $sample_size = shift or die $usage;
+my $sequtil = Transposome::SeqUtil->new( file => $infile, sample_size => $sample_size , no_store => 1);
+$sequtil->sample_seq;
 ```
 For example, if you want 500,000 sequences from the file *myseqs.fas*, you could execute this script as follows:
 
 ```perl
-    $ perl sample.pl myseqs.fas 500000 > myseqs_500k.fas
+perl sample.pl myseqs.fas 500000 > myseqs_500k.fas
 ```
 
 The file *myseqs_500k.fas* would then contain 500,000 sequences randomly sampled, with equal probability, from you input file
@@ -27,7 +27,7 @@ The file *myseqs_500k.fas* would then contain 500,000 sequences randomly sampled
 You could also accomplish the same with a one-liner. Here is an example:
 
 ```perl
-    $ perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs.fas > myseqs_500k.fas
+perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs.fas > myseqs_500k.fas
 ```
 
 **Working with paired-end data**
@@ -35,13 +35,13 @@ You could also accomplish the same with a one-liner. Here is an example:
 Transposome works best with paired-end sequence data, so you need to sample each pair separately and then interleave them. For example,
 
 ```perl
-    $ perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs_1.fas > myseqs_500k_1.fas
+perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs_1.fas > myseqs_500k_1.fas
 ```
 
 and
 
 ```perl
-    $ perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs_2.fas > myseqs_500k_2.fas
+perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs_2.fas > myseqs_500k_2.fas
 ```
 
 Then, interleave the two files (as you would for assembly) and specify the name of the file in the Transposome configuration (or during object construction, if you are writing you own code).
