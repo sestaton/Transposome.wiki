@@ -4,6 +4,18 @@ My goal in developing Transposome was to allow users to develop custom analysis 
 
 1. Generate *n* samples of *i* reads from a file
 
+```perl
+#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+my $usage = "$0 seqfile.fas num > seqfile_sampled.fas\n";
+my $infile = shift or die $usage;
+my $sample_size = shift or die $usage;
+my $sequtil = Transposome::SeqUtil->new( file => $infile, sample_size => $sample_size , no_store => 1);
+$sequtil->sample_seq;
+```
 
 
 ### Working with mgblast reports
