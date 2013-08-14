@@ -29,11 +29,32 @@ for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
 ### Sorting pairwise matches to graph edges
 
 ```perl
-my $blast_res = Transposome::PairFinder->new( file              => $blastdb,  
-                                              dir               => $config->{output_directory},
-                                              in_memory         => $config->{in_memory},
-                                              percent_identity  => $config->{percent_identity},
-                                              fraction_coverage => $config->{fraction_coverage} );
+#!/usr/bin/env perl                                                                                                                                                    
+
+use strict;
+use warnings;
+use autodie qw(open);
+
+my $usage = "$0 seqfile.fas results_dir\n";
+my $infile = shift or die $usage;
+my $results_dir = shift or die $usage;
+
+my $blast_res = Transposome::PairFinder->new( file              => $infile,  
+                                              dir               => $results_dir,
+                                              in_memory         => 1,
+                                              percent_identity  => 85.0,
+                                              fraction_coverage => 0.55 );
+
+my ($idx_file, $int_file, $hs_file) = $blast_res->parse_blast;
+
+my $blast_res = Transposome::PairFinder->new( file              => $infile,  
+                                              dir               => $results_dir,
+                                              in_memory         => 1,
+                                              percent_identity  => 80.0,
+                                              fraction_coverage => 0.50 );
+
+my ($idx_file, $int_file, $hs_file) = $blast_res->parse_blast;
+
 ```
 
 
