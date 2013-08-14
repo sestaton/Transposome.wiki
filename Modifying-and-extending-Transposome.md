@@ -17,4 +17,4 @@ Transposome uses an object system for Perl 5 called [Moose](http://moose.iintera
         }
     }
 
-This is somewhat contrived and you can do much more powerful things like add attributes to a class through the MOP. Though, it is already a pretty cool way to get at the code, without actually reading all the code, as you often have to do with base Perl packages. The point is, is provides a fast and easy way to introspect class to see what is already available.
+This is somewhat contrived and you can do much more powerful things like add attributes to a class through the MOP. Though, it is already a pretty cool way to get at the code, without actually reading all the code, as you often have to do with base Perl packages. The point is, the MOP provides a fast and easy way to introspect class to see what is already available. Though, a more thorough explanation can be found by simply typing `perldoc` followed by the name of the class (e.g., `perldoc Transposome::Cluster`).
