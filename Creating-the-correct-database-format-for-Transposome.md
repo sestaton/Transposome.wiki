@@ -22,6 +22,7 @@ That is, underscores instead of hyphens in the repeat name. This is not importan
 
 If, for example, you have a library of custom LTR retrotransposons for your species that you would like to use for annotation, you may format this data using the following script:
 
+```perl
     #!/usr/bin/env perl
 
     use 5.012;
@@ -47,6 +48,7 @@ If, for example, you have a library of custom LTR retrotransposons for your spec
             say "\n[ERROR]: ",$seq->get_id," does not seem to match RLG or RLC";
         }
     }
+```
 
 This could now be added to the RepBase database as follows: 
 
