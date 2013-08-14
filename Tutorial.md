@@ -39,21 +39,17 @@ my $usage = "$0 seqfile.fas results_dir\n";
 my $infile = shift or die $usage;
 my $results_dir = shift or die $usage;
 
-my $blast_res = Transposome::PairFinder->new( file              => $infile,  
-                                              dir               => $results_dir,
-                                              in_memory         => 1,
-                                              percent_identity  => 85.0,
-                                              fraction_coverage => 0.55 );
+for my $pid (qw(90.0 85.0 80.0)) {
+    for my $fcov (qw(0.60 0.55 0.50)) {
+        my $blast_res = Transposome::PairFinder->new( file              => $infile,  
+                                                      dir               => $results_dir,
+                                                      in_memory         => 1,
+                                                      percent_identity  => $pid,
+                                                      fraction_coverage => $fcov );
 
-my ($idx_file, $int_file, $hs_file) = $blast_res->parse_blast;
-
-my $blast_res = Transposome::PairFinder->new( file              => $infile,  
-                                              dir               => $results_dir,
-                                              in_memory         => 1,
-                                              percent_identity  => 80.0,
-                                              fraction_coverage => 0.50 );
-
-my ($idx_file, $int_file, $hs_file) = $blast_res->parse_blast;
+        my ($idx_file, $int_file, $hs_file) = $blast_res->parse_blast;
+    }
+}
 
 ```
 
