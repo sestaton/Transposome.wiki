@@ -26,7 +26,9 @@ The file *myseqs_500k.fas* would then contain 500,000 sequences randomly sampled
 
 You could also accomplish the same with a one-liner. Here is an example:
 
+```perl
     $ perl -MTransposome::SeqUtil -e 'Transposome::SeqUtil->new( file => shift, sample_size => 500_000, no_store => 1)->sample_seq' myseqs.fas > myseqs_500k.fas
+```
 
 **Working with paired-end data**
 
