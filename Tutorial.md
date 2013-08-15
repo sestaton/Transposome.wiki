@@ -139,8 +139,13 @@ while (my $seq1 = $seqios{pair1}->next_seq($pair1fh)) {
 
 ### Sorting pairwise matches to graph edges
 
-1. Test a range of parameters for filtering pairwise matches
+1. [Test a range of parameters for filtering pairwise matches](#pairfinderex1)
 
+2. [Vary the threshold for joining clusters](#pairfinderex2)
+
+------------------------------------------------------------------------------------------------------------
+
+Test a range of parameters for filtering pairwise matches<a id="pairfinderex1"></a>
 ```perl
 #!/usr/bin/env perl                                                                                                                                                    
 
@@ -167,7 +172,7 @@ for my $pid (qw(90.0 85.0 80.0)) {
 
 ```
 
-2. Vary the threshold for joining clusters
+Vary the threshold for joining clusters<a id="pairfinderex2"></a>
 
 ```perl
 #!/usr/bin/env perl                                                                                                                                                    
