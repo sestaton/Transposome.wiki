@@ -2,14 +2,15 @@ My goal in developing Transposome was to allow users to develop custom analysis 
 
 ### Working with sequences
 
-1. [Generate *n* samples of *i* reads from a file](#Generate-i-samples-of-n-reads-from-a-file)
+1. [Generate *n* samples of *i* reads from a file](#seqex1)
 
-2. Store sequences for easy retrieval
+2. [Store sequences for easy retrieval](#seqex2)
 
-3. Sampling two paired end files and interleaving them
+3. [Sampling two paired end files and interleaving them](#seqex3)
 
+------------------------------------------------------------------------------------------------------------
 
-[Generate-i-samples-of-n-reads-from-a-file](https://github.com/sestaton/Transposome/wiki/Tutorial#Generate-i-samples-of-n-reads-from-a-file)
+Generate *n* samples of *i* reads from a file<a id="seqex1"></a>
 
 ```perl
 #!/usr/bin/env perl                                                                                                                                                    
@@ -32,7 +33,7 @@ for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
 }
 ```
 
-2. Store sequences for easy retrieval
+Store sequences for easy retrieval<a id="seqex2"></a>
 
 ```perl
 #!/usr/bin/env perl
@@ -59,11 +60,7 @@ while (my ($id, $seq) = each %$seqs) {
 
 ```
 
-1. something
-
-2. something else
-
-3. Sampling two paired end files and interleaving them
+Sampling two paired end files and interleaving them<a id="seqex3"></a>
 
 ```perl
 #!/usr/bin/env perl                                                                                                                                                    
