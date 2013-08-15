@@ -205,7 +205,11 @@ my ($cls_dir_path, $cls_with_merges_path, $cls_tot) = $cluster->merge_clusters($
 
 ### Annotating clusters
 
-1. Vary parameters for annotating clusters
+1. [Vary parameters for annotating clusters](#annoex1)
+
+------------------------------------------------------------------------------------------------------------
+
+Vary parameters for annotating clusters<a id="annoex1"></a>
 
 ```perl
 #!/usr/bin/env perl                                                                                                                                                    
@@ -246,24 +250,6 @@ use Transposome::Cluster;
 use Transposome::SeqUtil;
 use Transposome::Annotation;
 use Transposome::Run::Blast;
-
-=head1 NAME
-
-transposome - Investigate the repeat strucuture of a genome through unassembled sequence reads.
-
-=head1 VERSION
-
-Version 0.01
-
-=cut
-
-our $VERSION = '0.01';
-
-=head1 SYNOPSIS
-
-    transposome --config transposome_config.yml
-
-=cut 
 
 #
 # get configuration using Transposome class
