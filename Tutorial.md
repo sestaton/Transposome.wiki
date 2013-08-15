@@ -2,7 +2,14 @@ My goal in developing Transposome was to allow users to develop custom analysis 
 
 ### Working with sequences
 
-1. Generate *n* samples of *i* reads from a file
+1. [Generate *n* samples of *i* reads from a file](#Generate-i-samples-of-n-reads-from-a-file)
+
+2. Store sequences for easy retrieval
+
+3. Sampling two paired end files and interleaving them
+
+
+#Generate-i-samples-of-n-reads-from-a-file
 
 ```perl
 #!/usr/bin/env perl                                                                                                                                                    
