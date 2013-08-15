@@ -50,9 +50,10 @@ while (my ($id, $seq) = each %$seqs) {
     }
 }
 
-## anything else you would do with sequences ...
-
 ```
+
+3. Sampling two paired end files and interleaving them
+
 
 ### Sorting pairwise matches to graph edges
 
