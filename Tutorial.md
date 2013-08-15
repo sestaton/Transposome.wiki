@@ -51,8 +51,40 @@ while (my ($id, $seq) = each %$seqs) {
 }
 
 ```
-
+1. something
+2. something else
 3. Sampling two paired end files and interleaving them
+
+```perl
+#!/usr/bin/env perl                                                                                                                                                    
+
+use strict;
+use warnings;
+use autodie qw(open);
+use Getopt::Long;
+
+my $usage = "$0 seqfile_1.fastq seqfile_2.fastq format\n";
+my $pair1 = shift or die $usage;
+my $pair2 = shift or die $usage;
+my $format = shift or die $usage;
+
+GetOptions(
+           'f|pair1=s'    => \$pair1,
+           'r|pair2=s'    => \$pair2,
+           's|sample_size=i' => \$sample_size,
+           'of|format=s'     => \$format,
+          );
+my $outfile = $pair1;
+$outfile =~ s/\.fa.*//;
+
+for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
+    my $sequtil = Transposome::SeqUtil->new( file => $infile, sample_size => $sample_size , no_store => 1);
+    my $out = $outfile."_$sample_size".".fasta";
+    open STDOUT, '>', $out;
+    $sequtil->sample_seq;
+    close STDOUT;
+}
+```
 
 
 ### Sorting pairwise matches to graph edges
