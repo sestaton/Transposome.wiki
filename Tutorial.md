@@ -52,7 +52,9 @@ while (my ($id, $seq) = each %$seqs) {
 
 ```
 1. something
+
 2. something else
+
 3. Sampling two paired end files and interleaving them
 
 ```perl
