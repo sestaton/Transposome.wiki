@@ -69,27 +69,69 @@ use strict;
 use warnings;
 use autodie qw(open);
 use Getopt::Long;
+use Transposome::SeqUtil;
+use Transposome::SeqIO;
 
-my $usage = "$0 seqfile_1.fastq seqfile_2.fastq format\n";
-my $pair1 = shift or die $usage;
-my $pair2 = shift or die $usage;
-my $format = shift or die $usage;
+my $usage = "$0 -f seqfile_1.fastq -r seqfile_2.fastq -of format -s sample_size\n";
+my $pair1;
+my $pair2;
+my $format;
+my $sample_size;
 
 GetOptions(
-           'f|pair1=s'    => \$pair1,
-           'r|pair2=s'    => \$pair2,
+           'f|pair1=s'       => \$pair1,
+           'r|pair2=s'       => \$pair2,
            's|sample_size=i' => \$sample_size,
            'of|format=s'     => \$format,
-          );
-my $outfile = $pair1;
-$outfile =~ s/\.fa.*//;
+    );
 
-for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
-    my $sequtil = Transposome::SeqUtil->new( file => $infile, sample_size => $sample_size , no_store => 1);
-    my $out = $outfile."_$sample_size".".fasta";
-    open STDOUT, '>', $out;
-    $sequtil->sample_seq;
-    close STDOUT;
+
+my %sequtils = (
+    'pair1' => Transposome::SeqUtil->new( file       => $pair1, 
+                                         sample_size => $sample_size , 
+                                         no_store    => 1,
+                                         seed        => 100 ),
+
+    'pair2' => Transposome::SeqUtil->new( file       => $pair2,
+                                         sample_size => $sample_size ,
+                                         no_store    => 1,
+                                         seed        => 100 ),
+    );
+
+$pair1 =~ s/\.[^.]+$//;; $pair2 =~ s/\.[^.]+$//;;
+
+my $pair1_out = $pair1."_$sample_size".".$foramt";
+my $pair2_out = $pair2."_$sample_size".".$format";
+open STDOUT, '>', $pair1_out;
+$sequtils{pair1}->sample_seq;
+close STDOUT;
+
+open STDOUT, '<', $pair2_out;
+$sequtils{pair2}->sample_seq;
+close STDOUT;
+
+my %seqios = (
+    'pair1' => Transposome::SeqIO->new( file => $pair1_out ),
+
+    'pair2' => Transposome::SeqIO->new( file => $pair2_out ),
+    );
+
+my $pair1fh = $seqios{pair1}->get_fh;
+my $pair2fh = $seqios{pair2}->get_fh;
+
+while (my $seq1 = $seqios{pair1}->next_seq($pair1fh)) {
+    while (my $seq2 = $seqios{pair2}->next_seq($pair2fh)) {
+        if ($seq1->get_id eq $seq2->get_id) {
+            if ($format =~ /fasta/i) {
+                say join "\n", ">".$seq1->get_id, $seq2->get_seq;
+                say join "\n", ">".$seq2->get_id, $seq2->get_seq;
+            }
+            elsif ($format =~ /fastq/i && $seq1->has_qual && $seq2->has_qual) {
+                say join "\n", "@".$seq1->get_id, $seq2->get_seq, '+', $seq2->get_qual;
+                say join "\n", "@".$seq2->get_id, $seq2->get_seq, '+', $seq2->get_qual;
+            }
+        }
+    }
 }
 ```
 
