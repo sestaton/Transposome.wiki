@@ -42,7 +42,7 @@ Store sequences for easy retrieval<a id="seqex2"></a>
 use 5.012;
 use strict;
 use warnings;
-Transposome::SeqUtil;
+use Transposome::SeqUtil;
 
 my $usage = "$0 seqfile.fas\n";
 my $infile = shift or die $usage;
@@ -175,7 +175,7 @@ for my $pid (qw(90.0 85.0 80.0)) {
 use strict;
 use warnings;
 use autodie qw(open);
-Transposome::Cluster;
+use Transposome::Cluster;
 
 my $usage = "$0 seqfile.fas results_dir\n";
 my $infile = shift or die $usage;
