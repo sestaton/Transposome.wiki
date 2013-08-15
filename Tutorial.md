@@ -9,7 +9,7 @@ My goal in developing Transposome was to allow users to develop custom analysis 
 3. Sampling two paired end files and interleaving them
 
 
-#Generate-i-samples-of-n-reads-from-a-file
+[Generate-i-samples-of-n-reads-from-a-file](https://github.com/sestaton/Transposome/wiki/Tutorial#Generate-i-samples-of-n-reads-from-a-file)
 
 ```perl
 #!/usr/bin/env perl                                                                                                                                                    
