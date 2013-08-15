@@ -18,6 +18,7 @@ Generate *n* samples of *i* reads from a file<a id="seqex1"></a>
 use strict;
 use warnings;
 use autodie qw(open);
+use Transposome::SeqUtil;
 
 my $usage = "$0 seqfile.fas\n";
 my $infile = shift or die $usage;
@@ -41,6 +42,7 @@ Store sequences for easy retrieval<a id="seqex2"></a>
 use 5.012;
 use strict;
 use warnings;
+Transposome::SeqUtil;
 
 my $usage = "$0 seqfile.fas\n";
 my $infile = shift or die $usage;
@@ -84,7 +86,6 @@ GetOptions(
            's|sample_size=i' => \$sample_size,
            'of|format=s'     => \$format,
     );
-
 
 my %sequtils = (
     'pair1' => Transposome::SeqUtil->new( file       => $pair1, 
@@ -146,6 +147,7 @@ while (my $seq1 = $seqios{pair1}->next_seq($pair1fh)) {
 use strict;
 use warnings;
 use autodie qw(open);
+use Transposome::PairFinder;
 
 my $usage = "$0 seqfile.fas results_dir\n";
 my $infile = shift or die $usage;
@@ -173,6 +175,7 @@ for my $pid (qw(90.0 85.0 80.0)) {
 use strict;
 use warnings;
 use autodie qw(open);
+Transposome::Cluster;
 
 my $usage = "$0 seqfile.fas results_dir\n";
 my $infile = shift or die $usage;
