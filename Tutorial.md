@@ -25,8 +25,37 @@ for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
 }
 ```
 
+2.  Store sequences for easy retrieval
+
+```perl
+#!/usr/bin/env perl
+
+use strict;
+use warnings;
+
+my $usage = "$0 seqfile.fas\n";
+my $infile = shift or die $usage;
+
+my $seq_store = Transposome::SeqUtil->new( file => $infile, in_memory => 0 ); 
+
+## now you can do a number of things, e.g., get a count
+
+my $seq_count = (keys %$seqstore);
+
+## retrieve specific record
+
+while (my ($id, $seq) = each %$seq_store) {
+    if ($id eq 'some_id_1') {
+        say join "\n", ">".$id, $seq;
+    }
+}
+
+## ...
+```
 
 ### Sorting pairwise matches to graph edges
+
+1. Test a range of parameters for filtering pairwise matches
 
 ```perl
 #!/usr/bin/env perl                                                                                                                                                    
