@@ -1,4 +1,4 @@
-For issuse with compiling or getting Transposome to run, see the suggestions below. If there are other issues not listed here, please send me an email or document the issue on the [issue tracker](https://github.com/sestaton/Transposome/issues) page.
+For issues with compiling or getting Transposome to run, see the suggestions below. If there are other issues not listed here, please send me an email or document the issue on the [issue tracker](https://github.com/sestaton/Transposome/issues) page.
 
 ------------------------------------------------------------------------------------------------------------
 ## Troubleshooting issues compiling
