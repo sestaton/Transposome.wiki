@@ -239,7 +239,11 @@ for my $evalue (qw(10 1 1e-5 1e-10)) {
 ```
 ### Running the full analysis for a range of parameters
 
-Here we put all of these examples together.
+1. [Cluster and annotate sequences with varying genome coverage](#fullex1)
+
+------------------------------------------------------------------------------------------------------------
+
+Cluster and annotate sequences with varying genome coverage<a id="fullex1"></a>
 
 ```perl
 #!/usr/bin/env perl
@@ -331,7 +335,7 @@ for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
                                                   percent_identity  => $bls_pid,
                                                   fraction_coverage => $bls_fcov );
 
-my ($idx_file, $int_file, $hs_file) = $blast_res->parse_blast;
+    my ($idx_file, $int_file, $hs_file) = $blast_res->parse_blast;
 
     #
     # cluster sequences and analyze groupings
@@ -350,7 +354,7 @@ my ($idx_file, $int_file, $hs_file) = $blast_res->parse_blast;
                                                                                    $read_pairs, $samp_rep, $uf);
 
     #
-    # annotation clusters and generate whole-genome summary of results
+    # annotate clusters and generate whole-genome summary of results
     #
     my $annotation = Transposome::Annotation->new( database  => $repdb,
                                                    dir       => $samp_dir,
