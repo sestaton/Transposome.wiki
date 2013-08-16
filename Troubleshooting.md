@@ -1,4 +1,4 @@
-For issuse with compiling or getting Transposome to run, see the suggestions below. If there are other issues not listed here, please send me an email document the issue on the [issue tracker](https://github.com/sestaton/Transposome/issues) page.
+For issuse with compiling or getting Transposome to run, see the suggestions below. If there are other issues not listed here, please send me an email or document the issue on the [issue tracker](https://github.com/sestaton/Transposome/issues) page.
 
 ------------------------------------------------------------------------------------------------------------
 ## Troubleshooting issues compiling
@@ -21,8 +21,8 @@ Edit the file `src/graph_binary.h` by commenting out the line "#include \<malloc
 
 ## Troubleshooting out of memory issues
 
-If you attempt to analyze a very large number of sequences, it is possible that the clustering methods could consume all your computer's memory. The first thing to note is that it isn't necessary to analyze all of your reads to get an accurate result, and adding more data likely will not change the result. Here are a few suggestions for getting around this issues.
+If you attempt to analyze a very large number of sequences, it is possible that the clustering methods could consume all your computer's memory. The first thing to note is that it isn't necessary to analyze all of your reads to get an accurate result, and adding more data likely will not change the result. Here are a few suggestions for getting around these issues.
 
 1. In your configuration file, set the `in_memory` attribute to "0" for better memory conservation.
-2. Downsample your data. There are code examples listed in the [create genome cov] and [Tutorial] sections for sampling your sequence data.
+2. Downsample your data. There are code examples listed in the section on [choosing the appropriate genome coverage](https://github.com/sestaton/Transposome/wiki/How-to-choose-the-appropriate-genome-coverage-for-Transposome) and in the [Tutorial](https://github.com/sestaton/Transposome/wiki/Tutorial) section for sampling your sequence data.
 
