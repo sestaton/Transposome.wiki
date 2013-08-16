@@ -23,6 +23,8 @@ for my $method ($meta->get_all_methods) {
 }
 ```
 
-This is somewhat contrived and you can do much more powerful things like add attributes to a class through the MOP. Though, it is already a pretty cool way to get at the code, without actually reading all the code, as you often have to do with base Perl packages. The point is, the MOP provides a fast and easy way to introspect a class. Though, a more thorough explanation can be found by simply typing `perldoc` followed by the name of the class (e.g., `perldoc Transposome::Cluster`). Below is a fully-qualified example.
+This is somewhat contrived and you can do much more powerful things like add attributes to a class through the MOP. Though, it is already a pretty cool way to get at the code, without actually reading all the code, as you often have to do with base Perl packages. The point is, the MOP provides a fast and easy way to introspect a class. Though, a more thorough explanation can be found by simply typing `perldoc` followed by the name of the class (e.g., `perldoc Transposome::Cluster`). Below are some examples.
+
+## Modifying a method
 
 ## Adding a method
