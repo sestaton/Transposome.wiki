@@ -223,16 +223,19 @@ my $cluster_file = '/path/to/cluster_file.cls';
 my $seqct = 'total_seqs_in_analysis';  # Integer
 my $cls_tot = 'total_reads_clustered'; # Integer
 
-my $annotation = Transposome::Annotation->new( database  => 'repeat_db.fas',
-                                               dir       => 'outdir',
-                                               file      => 'report.txt' );
+for my $evalue (qw(10 1 1e-5 1e-10)) {
+    my $annotation = Transposome::Annotation->new( database  => 'repeat_db.fas',
+                                                   dir       => 'outdir',
+                                                   file      => 'report.txt',
+                                                   evalue    => $evalue );
 
-my ($anno_rp_path, $anno_sum_rep_path, $total_readct,                                                                           
-    $rep_frac, $blasts, $superfams) = $annotation->annotate_clusters($cluster_file, $seqct, $cls_tot);
+    my ($anno_rp_path, $anno_sum_rep_path, $total_readct,                                                                           
+        $rep_frac, $blasts, $superfams) = $annotation->annotate_clusters($cluster_file, $seqct, $cls_tot);
     
  
-$annotation->clusters_annotation_to_summary($anno_rp_path, $anno_sum_rep_path, $total_readct,
-                                            $seqct, $rep_frac, $blasts, $superfams, $report);
+    $annotation->clusters_annotation_to_summary($anno_rp_path, $anno_sum_rep_path, $total_readct,
+                                                $seqct, $rep_frac, $blasts, $superfams, $report);
+}
 ```
 ### Running the full analysis for a range of parameters
 
@@ -244,12 +247,23 @@ Here we put all of these examples together.
 use 5.012;
 use strict;
 use warnings;
+use Getopt::Long;
 use Transposome;
 use Transposome::PairFinder;
 use Transposome::Cluster;
 use Transposome::SeqUtil;
 use Transposome::Annotation;
 use Transposome::Run::Blast;
+
+my $seq_file;
+my $out_dir;
+my $rep_file;
+my $cpu;
+my $thread;
+my $seq_num;
+
+GetOptions(
+
 
 #
 # get configuration using Transposome class
