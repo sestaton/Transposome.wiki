@@ -1,3 +1,8 @@
+For issuse with compiling or getting Transposome to run, see the suggestions below. If there are other issues not listed here, please send me an email document the issue on the [issue tracker](https://github.com/sestaton/Transposome/issues) page.
+
+------------------------------------------------------------------------------------------------------------
+## Troubleshooting issues compiling
+
 On some Linux distributions, you may see an error message when you try to run `perl Makefile.PL`. Here are some suggestions for resolving these issues. If you see a message like:
 
     [ERROR]: Encountered problems trying to compile source. Contact the author if you are unable to resolve this issue.
@@ -13,4 +18,11 @@ On some Macs, you may also encounter some issues depending on your compiler. If 
     Here are the errors: graph_binary.h:23:20: error: malloc.h: No such file or directory. Exiting.
 
 Edit the file `src/graph_binary.h` by commenting out the line "#include \<malloc.h\>" line (i.e., change the line "#include \<malloc.h\>" to "//#include \<malloc.h\>".
+
+## Troubleshooting out of memory issues
+
+If you attempt to analyze a very large number of sequences, it is possible that the clustering methods could consume all your computer's memory. The first thing to note is that it isn't necessary to analyze all of your reads to get an accurate result, and adding more data likely will not change the result. Here are a few suggestions for getting around this issues.
+
+1. In your configuration file, set the `in_memory` attribute to "0" for better memory conservation.
+2. Downsample your data. There are code examples listed in the [create genome cov] and [Tutorial] sections for sampling your sequence data.
 
