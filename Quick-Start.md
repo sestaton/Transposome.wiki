@@ -31,4 +31,4 @@ Try to give the results and output directory descriptive identifiers that can be
 
 **FURTHER READING**
 
-See the section on [setting the appropriate thread level](https://github.com/sestaton/Transposome/wiki/Choosing-the-appropriate-thread-level) for how to choose the optimal values for the `thread`, `cpu`, and `sequence_num` entries in the configuration file.
+See the section on [setting the appropriate thread level](https://github.com/sestaton/Transposome/wiki/Choosing-the-appropriate-thread-level) for how to choose the optimal values for the `thread`, `cpu`, and `sequence_num` entries in the configuration file. Also, be sure to read the section on [creating the correct repeat database format](https://github.com/sestaton/Transposome/wiki/Creating-the-correct-database-format-for-Transposome) for annotation before getting started.
