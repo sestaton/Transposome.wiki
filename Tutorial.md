@@ -13,24 +13,24 @@ My goal in developing Transposome was to allow users to develop custom analysis 
 Generate *n* samples of *i* reads from a file<a id="seqex1"></a>
 
 ```perl
-#!/usr/bin/env perl                                                                                                                                                    
+#!/usr/bin/env perl
 
+use 5.014;
 use strict;
 use warnings;
 use autodie qw(open);
+use File::Basename;
 use Transposome::SeqUtil;
 
 my $usage = "$0 seqfile.fas\n";
 my $infile = shift or die $usage;
-my $outfile = $infile;
-$outfile =~ s/\.fa.*//;
+my ($iname, $ipath, $isuffix) = fileparse($infile, qr/\.[^.]*/);
 
 for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
-    my $sequtil = Transposome::SeqUtil->new( file => $infile, sample_size => $sample_size , no_store => 1);
-    my $out = $outfile."_$sample_size".".fasta";
-    open STDOUT, '>', $out;
-    $sequtil->sample_seq;
-    close STDOUT;
+    say STDERR "Starting sampling for sample size: ", $sample_size;
+    my $sequtil = Transposome::SeqUtil->new( file => $infile, sample_size => $sample_size, no_store => 1 );
+    my $out = $iname."_$sample_size".".fasta";
+    { local *STDOUT; open STDOUT, '>', $out; $sequtil->sample_seq; }
 }
 ```
 
