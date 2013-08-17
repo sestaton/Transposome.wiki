@@ -111,21 +111,35 @@ for my $seqs1_k (sort keys %$seqs1) {
 
 Test a range of parameters for filtering pairwise matches<a id="pairfinderex1"></a>
 ```perl
-#!/usr/bin/env perl                                                                                                                                                    
+#!/usr/bin/env perl
 
+use 5.012;
 use strict;
 use warnings;
-use autodie qw(open);
+use File::Basename;
+use Transposome::Run::Blast;
 use Transposome::PairFinder;
 
-my $usage = "$0 seqfile.fas results_dir\n";
+my $usage = "$0 seqfile.fas output_directory\n";
 my $infile = shift or die $usage;
-my $results_dir = shift or die $usage;
+my $out_dir = shift or die $usage;
+my ($iname, $ipath, $isuffix) = fileparse($infile, qr/\.[^.]*/);
+my $rep = $iname."_blast_report.txt";
+my $blast = Transposome::Run::Blast->new( file      => $infile,
+                                          dir       => $out_dir,
+                                          threads   => 4,
+                                          cpus      => 2,
+                                          seq_num   => 25_000,
+                                          report    => $rep );
+
+my $blastdb = $blast->run_allvall_blast;
 
 for my $pid (qw(90.0 85.0 80.0)) {
     for my $fcov (qw(0.60 0.55 0.50)) {
-        my $blast_res = Transposome::PairFinder->new( file              => $infile,  
-                                                      dir               => $results_dir,
+        my $samp_out = $out_dir."/".$iname."_PID$pid"."_COV$fcov"."_out";
+        
+        my $blast_res = Transposome::PairFinder->new( file              => $blastdb,  
+                                                      dir               => $samp_out,
                                                       in_memory         => 1,
                                                       percent_identity  => $pid,
                                                       fraction_coverage => $fcov );
@@ -133,7 +147,6 @@ for my $pid (qw(90.0 85.0 80.0)) {
         my ($idx_file, $int_file, $hs_file) = $blast_res->parse_blast;
     }
 }
-
 ```
 
 Vary the threshold for joining clusters<a id="pairfinderex2"></a>
