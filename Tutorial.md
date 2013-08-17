@@ -66,76 +66,40 @@ Sampling two paired end files and interleaving them<a id="seqex3"></a>
 
 ```perl
 #!/usr/bin/env perl                                                                                                                                                    
-
+use 5.012;
 use strict;
 use warnings;
 use autodie qw(open);
 use Getopt::Long;
 use Transposome::SeqUtil;
-use Transposome::SeqIO;
+use Data::Dump qw(dd);
 
-my $usage = "$0 -f seqfile_1.fastq -r seqfile_2.fastq -of format -s sample_size\n";
+my $usage = "$0 -f seqfile_1.fastq -r seqfile_2.fastq -s sample_size\n";
 my $pair1;
 my $pair2;
-my $format;
 my $sample_size;
 
 GetOptions(
            'f|pair1=s'       => \$pair1,
            'r|pair2=s'       => \$pair2,
            's|sample_size=i' => \$sample_size,
-           'of|format=s'     => \$format,
-    );
+           );
 
-my %sequtils = (
-    'pair1' => Transposome::SeqUtil->new( file       => $pair1, 
-                                         sample_size => $sample_size , 
-                                         no_store    => 1,
-                                         seed        => 100 ),
+die $usage if !$pair1 or !$pair2 or !$sample_size;
 
-    'pair2' => Transposome::SeqUtil->new( file       => $pair2,
-                                         sample_size => $sample_size ,
-                                         no_store    => 1,
-                                         seed        => 100 ),
-    );
+my $sequtil_pair1 = Transposome::SeqUtil->new( file => $pair1, sample_size => $sample_size, seed => 100, in_memory => 1 );
+my $sequtil_pair2 = Transposome::SeqUtil->new( file => $pair2, sample_size => $sample_size, seed => 100, in_memory => 1 );
+my ($seqs1, $seqs1_ct) = $sequtil_pair1->sample_seq;
+my ($seqs2, $seqs2_ct) = $sequtil_pair2->sample_seq;
 
-$pair1 =~ s/\.[^.]+$//; $pair2 =~ s/\.[^.]+$//;
-
-my $pair1_out = $pair1."_$sample_size".".$foramt";
-my $pair2_out = $pair2."_$sample_size".".$format";
-open STDOUT, '>', $pair1_out;
-$sequtils{pair1}->sample_seq;
-close STDOUT;
-
-open STDOUT, '<', $pair2_out;
-$sequtils{pair2}->sample_seq;
-close STDOUT;
-
-my %seqios = (
-    'pair1' => Transposome::SeqIO->new( file => $pair1_out ),
-
-    'pair2' => Transposome::SeqIO->new( file => $pair2_out ),
-    );
-
-my $pair1fh = $seqios{pair1}->get_fh;
-my $pair2fh = $seqios{pair2}->get_fh;
-
-while (my $seq1 = $seqios{pair1}->next_seq($pair1fh)) {
-    while (my $seq2 = $seqios{pair2}->next_seq($pair2fh)) {
-        if ($seq1->get_id eq $seq2->get_id) {
-            if ($format =~ /fasta/i) {
-                say join "\n", ">".$seq1->get_id, $seq2->get_seq;
-                say join "\n", ">".$seq2->get_id, $seq2->get_seq;
-            }
-            elsif ($format =~ /fastq/i && $seq1->has_qual && $seq2->has_qual) {
-                say join "\n", "@".$seq1->get_id, $seq2->get_seq, '+', $seq2->get_qual;
-                say join "\n", "@".$seq2->get_id, $seq2->get_seq, '+', $seq2->get_qual;
-            }
-        }
+for my $seqs1_k (sort keys %$seqs1) {
+    my $seqs2_k = $seqs1_k; $seqs2_k =~ s/1$/2/;
+    if (exists $seqs2->{$seqs2_k}) {
+        say join "\n", ">".$seqs1_k, $seqs1->{$seqs1_k};
+        say join "\n", ">".$seqs2_k, $seqs2->{$seqs2_k};
     }
 }
 ```
-
 
 ### Sorting pairwise matches to graph edges
 
