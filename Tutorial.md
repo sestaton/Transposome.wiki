@@ -65,14 +65,14 @@ while (my ($id, $seq) = each %$seqs) {
 Sampling two paired end files and interleaving them<a id="seqex3"></a>
 
 ```perl
-#!/usr/bin/env perl                                                                                                                                                    
+#!/usr/bin/env perl
+
 use 5.012;
 use strict;
 use warnings;
 use autodie qw(open);
 use Getopt::Long;
 use Transposome::SeqUtil;
-use Data::Dump qw(dd);
 
 my $usage = "$0 -f seqfile_1.fastq -r seqfile_2.fastq -s sample_size\n";
 my $pair1;
