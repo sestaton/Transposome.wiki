@@ -15,7 +15,7 @@ Generate *n* samples of *i* reads from a file<a id="seqex1"></a>
 ```perl
 #!/usr/bin/env perl
 
-use 5.014;
+use 5.012;
 use strict;
 use warnings;
 use autodie qw(open);
@@ -51,7 +51,7 @@ my $seq_obj = Transposome::SeqUtil->new( file => $infile, in_memory => 0 );
 my ($seqs, $seqct) = $seq_obj->store_seq;
 
 ## now you can do a number of things, e.g., get a count
-say "There are $seqct sequences in $infile.";
+say STDERR "There are $seqct sequences in $infile.";
 
 ## retrieve a specific record, here the 'some_id_1' sequence
 while (my ($id, $seq) = each %$seqs) {
