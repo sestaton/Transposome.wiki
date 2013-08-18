@@ -152,29 +152,45 @@ for my $pid (qw(90.0 85.0 80.0)) {
 Vary the threshold for joining clusters<a id="pairfinderex2"></a>
 
 ```perl
-#!/usr/bin/env perl                                                                                                                                                    
+#!/usr/bin/env perl
 
+use 5.012;
 use strict;
 use warnings;
-use autodie qw(open);
+use Getopt::Long;
 use Transposome::Cluster;
+use Transposome::SeqUtil;
 
-my $usage = "$0 seqfile.fas results_dir\n";
-my $infile = shift or die $usage;
-my $results_dir = shift or die $usage;
+my $usage = "$0 -s seqfile.fas -int int_file -idx idx_file -o output_directory\n";
+my $report = 'cluster_merge_permute_report.txt';
+my $int_file;
+my $idx_file;
+my $seq_file;
+my $out_dir;
 
-my $cluster = Transposome::Cluster->new( file            => $int_file, 
-                                         dir             => $results_dir,
-                                         merge_threshold => $cmerge_threshold,
-                                         cluster_size    => $cluster_size );
+GetOptions( 's|seqfile=s'     => \$seq_file,
+            'int|intfile=s'   => \$int_file,
+            'idx|idxfile=s'   => \$idx_file,
+            'o|outdir=s'      => \$out_dir,
+           );
 
-my $comm = $cluster->louvain_method;
-my $cluster_file = $cluster->make_clusters($comm, $idx_file);
-my ($read_pairs, $vertex, $uf) = $cluster->find_pairs($cluster_file, $config->{report_file});
-my $memstore = Transposome::SeqUtil->new( file => $config->{sequence_file}, in_memory => $config->{in_memory} );
-my ($seqs, $seqct) = $memstore->store_seq;
-my ($cls_dir_path, $cls_with_merges_path, $cls_tot) = $cluster->merge_clusters($vertex, $seqs, 
-                                                                               $read_pairs, $config->{report_file}, $uf);
+die $usage if !$int_file or !$idx_file or !$seq_file or !$out_dir;
+
+for my $merge_thresh (qw(100 500 1000)) {
+    my $cluster = Transposome::Cluster->new( file            => $int_file, 
+                                             dir             => $out_dir,
+                                             merge_threshold => $merge_thresh,
+                                             cluster_size    => 10 );
+
+    my $comm = $cluster->louvain_method;
+    my $cluster_file = $cluster->make_clusters($comm, $idx_file);
+    
+    my ($read_pairs, $vertex, $uf) = $cluster->find_pairs($cluster_file, $report);
+    my $memstore = Transposome::SeqUtil->new( file => $seq_file, in_memory => 1 );
+    my ($seqs, $seqct) = $memstore->store_seq;
+
+    my ($cls_dir_path, $cls_with_merges_path, $cls_tot) = $cluster->merge_clusters($vertex, $seqs, $read_pairs, $report, $uf);
+}
 ```
 
 
