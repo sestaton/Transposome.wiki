@@ -176,7 +176,7 @@ GetOptions( 's|seqfile=s'     => \$seq_file,
 
 die $usage if !$int_file or !$idx_file or !$seq_file or !$out_dir;
 
-for my $merge_thresh (qw(100 500 1000)) {
+for my $merge_thresh (qw(100 500 1000)) { # the exact threshold will depend on size of the data set
     my $cluster = Transposome::Cluster->new( file            => $int_file, 
                                              dir             => $out_dir,
                                              merge_threshold => $merge_thresh,
