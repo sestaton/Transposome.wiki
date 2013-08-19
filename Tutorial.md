@@ -193,43 +193,6 @@ for my $merge_thresh (qw(100 500 1000)) { # the exact threshold will depend on t
 }
 ```
 
-
-
-
-### Annotating clusters
-
-1. [Vary parameters for annotating clusters](#annoex1)
-
-------------------------------------------------------------------------------------------------------------
-
-Vary parameters for annotating clusters<a id="annoex1"></a>
-
-```perl
-#!/usr/bin/env perl                                                                                                                                                    
-
-use strict;
-use warnings;
-use autodie qw(open);
-use Transposome::Annotation;
-
-my $cluster_file = '/path/to/cluster_file.cls';
-my $seqct = 'total_seqs_in_analysis';  # Integer
-my $cls_tot = 'total_reads_clustered'; # Integer
-
-for my $evalue (qw(10 1 1e-5 1e-10)) {
-    my $annotation = Transposome::Annotation->new( database  => 'repeat_db.fas',
-                                                   dir       => 'outdir',
-                                                   file      => 'report.txt',
-                                                   evalue    => $evalue );
-
-    my ($anno_rp_path, $anno_sum_rep_path, $total_readct,                                                                           
-        $rep_frac, $blasts, $superfams) = $annotation->annotate_clusters($cluster_file, $seqct, $cls_tot);
-    
- 
-    $annotation->clusters_annotation_to_summary($anno_rp_path, $anno_sum_rep_path, $total_readct,
-                                                $seqct, $rep_frac, $blasts, $superfams, $report);
-}
-```
 ### Running the full analysis for a range of parameters
 
 1. [Cluster and annotate sequences with varying genome coverage](#fullex1)
