@@ -224,7 +224,6 @@ my $rep_db;
 my $cpu;
 my $thread;
 my $seq_num;
-my $rep_db;
 my $cls_size;
 my $bls_pid;
 my $bls_fcov;
@@ -241,13 +240,12 @@ GetOptions( 's|sequence_file=s'        => \$seq_file,
             'fcov|fraction_coverage=f' => \$bls_fcov,
             'cls|cluster_size=i'       => \$cls_size,
             'h|help'                   => \$help,
-    );
+            );
 
 ## check input
 usage() and exit(0) if $help;
 
-if (!$seq_file || !$rep_file || !$out_dir
-    !$cpu || !$thread || !$seq_num) {
+if (!$seq_file || !$rep_file || !$out_dir || !$cpu || !$thread) {
     say "\n[ERROR]: Command line not parsed correctly. Check input and refer to the usage. Exiting.\n";
     usage();
     exit(1);
@@ -258,16 +256,14 @@ $cls_size //= 100;
 $bls_pid  //= 90;
 $bls_fcov //= 0.55;
 my $merge_thresh = 100;
-my ($iname, $ipath, $isuffix) = fileparse($rep_file, qr/\.[^.]*/);
+my ($iname, $ipath, $isuffix) = fileparse($seq_file, qr/\.[^.]*/);
 
 for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
     my $sequtil = Transposome::SeqUtil->new( file => $seq_file, sample_size => $sample_size , no_store => 1);
-    my $samp_seq = $outfile."_$sample_size".".fasta";
-    open STDOUT, '>', $samp_seq;
-    $sequtil->sample_seq;
-    close STDOUT;
+    my $samp_seq = $iname."_$sample_size".".fasta";
+    { local *STDOUT; open STDOUT, '>', $samp_seq; $sequtil->sample_seq; }
 
-    my $samp_rep = $iname."_$sample_size".$isuffix;
+    my $samp_rep = $iname."_$sample_size"."_report".$isuffix;
     my $samp_dir = $out_dir."_$sample_size";
 
     # 
@@ -312,7 +308,7 @@ for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
     #
     # annotate clusters and generate whole-genome summary of results
     #
-    my $annotation = Transposome::Annotation->new( database  => $repdb,
+    my $annotation = Transposome::Annotation->new( database  => $rep_db,
                                                    dir       => $samp_dir,
                                                    file      => $samp_rep );
     
@@ -331,7 +327,7 @@ sub usage {
     print STDERR <<END
         USAGE: $script -s seqs.fastq -o my_cluster_report.txt -n 25000 -c 2 -t 12 [-h]
 
- Required:
+Required:
  -s|sequence_file       :       A Fasta/q file to analyze for repeats
  -r|report_file         :       A file to put the clustering statistics.
  -o|output_dir          :       A name for the output to be written.
@@ -341,7 +337,7 @@ sub usage {
                                 of CPUs on your machine.)
  -repdb|repeat_database :       A sequence file of repeats to be used for annotation.
 
- Options:
+Options:
 -pid|percent_identity   :       Percent identity between pairwise matches in all vs. all blast (Default: 90).
 -fcov|fraction_coverage :       The fraction coverage between pairwise matches in all vs. all blast (Default: 0.55).
 -cls|cluster_size       :       The minimum size of a cluster to be used for annotation (Default: 100).
@@ -350,5 +346,4 @@ sub usage {
 
 END
 }
-
 ```
