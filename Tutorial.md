@@ -219,7 +219,6 @@ use Transposome::Run::Blast;
 ## lexical vars
 my $seq_file;
 my $out_dir;
-my $rep_file;
 my $rep_db;
 my $cpu;
 my $thread;
@@ -231,7 +230,6 @@ my $help;
 
 GetOptions( 's|sequence_file=s'        => \$seq_file,
             'o|output_dir=s'           => \$out_dir,
-            'r|report_file=s'          => \$rep_file,
             'repdb|repeat_database=s'  => \$rep_db,
             'c|cpus=i'                 => \$cpu,
             't|threads=i'              => \$thread,
@@ -245,7 +243,7 @@ GetOptions( 's|sequence_file=s'        => \$seq_file,
 ## check input
 usage() and exit(0) if $help;
 
-if (!$seq_file || !$rep_file || !$out_dir || !$cpu || !$thread) {
+if (!$seq_file || !$out_dir || !$cpu || !$thread) {
     say "\n[ERROR]: Command line not parsed correctly. Check input and refer to the usage. Exiting.\n";
     usage();
     exit(1);
@@ -263,7 +261,7 @@ for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
     my $samp_seq = $iname."_$sample_size".".fasta";
     { local *STDOUT; open STDOUT, '>', $samp_seq; $sequtil->sample_seq; }
 
-    my $samp_rep = $iname."_$sample_size"."_report".$isuffix;
+    my $samp_rep = $iname."_$sample_size"."_report.txt";
     my $samp_dir = $out_dir."_$sample_size";
 
     # 
@@ -329,7 +327,6 @@ sub usage {
 
 Required:
  -s|sequence_file       :       A Fasta/q file to analyze for repeats
- -r|report_file         :       A file to put the clustering statistics.
  -o|output_dir          :       A name for the output to be written.
  -c|cpus                :       The number of  CPUs to use for each blast process.
  -t|threads             :       The number of parallel blast processes to run.
