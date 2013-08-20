@@ -10,7 +10,7 @@ My goal in developing Transposome was to allow users to develop custom analysis 
 
 ------------------------------------------------------------------------------------------------------------
 
-Generate *n* samples of *i* reads from a file<a id="seqex1"></a>
+Generate samples of *n* reads from a file<a id="seqex1"></a>
 
 ```perl
 #!/usr/bin/env perl
