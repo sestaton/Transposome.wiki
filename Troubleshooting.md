@@ -9,7 +9,7 @@ On some Linux distributions, you may see an error message when you try to run `p
 
     Here are the errors: main_community.cpp:112:29: error: ‘getpid’ was not declared in this scope. Exiting.
 
-Try editing the file `src/main_commmunity` and add "#include \<unistd.h\>" before the other include lines. Then, just run `perl Makefile.PL` again see if that solves the issue.
+Try editing the file `src/main_commmunity.cpp` and add "#include \<unistd.h\>" before the other include lines. Then, just run `perl Makefile.PL` again see if that solves the issue.
 
 On some Macs, you may also encounter some issues depending on your compiler. If you encounter this message after running `perl Makefile.PL`:
 
