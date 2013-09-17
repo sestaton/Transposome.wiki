@@ -1,0 +1,1 @@
+It is possible to run Tranposome with any read lengths, though it is necessary to modify the parameters for determining graph edges as the defaults are for Illumina data.
