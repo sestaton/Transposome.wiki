@@ -32,4 +32,6 @@ Try to give the results and output directory descriptive identifiers that can be
 
 **FURTHER READING**
 
-See the section on [setting the appropriate thread level](https://github.com/sestaton/Transposome/wiki/Choosing-the-appropriate-thread-level) for how to choose the optimal values for the `thread`, `cpu`, and `sequence_num` entries in the configuration file. Also, be sure to read the section on [creating the correct repeat database format](https://github.com/sestaton/Transposome/wiki/Creating-the-correct-database-format-for-Transposome) for annotation before getting started.
+See the section on [setting the appropriate thread level](https://github.com/sestaton/Transposome/wiki/Choosing-the-appropriate-thread-level) for how to choose the optimal values for the `thread`, `cpu`, and `sequence_num` entries in the configuration file. Also, be sure to read the section on [creating the correct repeat database format](https://github.com/sestaton/Transposome/wiki/Creating-the-correct-database-format-for-Transposome) for annotation before getting started. 
+
+If you are planning to use Transposome for Illumina data (~100bp reads), then the defaults settings are fine. However, if you are going to be using long read data, some special considerations need to be taken. Specifically, see the [running Transposome with long read data](https://github.com/sestaton/Transposome/wiki/Running-Transposome-with-long-read-data) section for more details.
