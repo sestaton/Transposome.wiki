@@ -17,7 +17,8 @@ The use of the `transposome` is intended to be simple and fun, and there are no 
       - cluster_size:     500
       - blast_evalue:     10
     output:
-      - report_file:      sunflower_500k_transposome_report.txt
+      - run_log_file:       sunflower_500k_transposome_run_log.txt
+      - cluster_log_file:   sunflower_500k_transposome_cluster_log.txt
 
 If we save this as *transposome_config.yml*, then we would run `transposome` as follows:
 
