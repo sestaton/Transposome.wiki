@@ -35,8 +35,7 @@ my $infile = shift or die $usage;
 
 my $seqio = Transposome::SeqIO->new( file => $infile );
 
-my $seqfh = $seqio->get_fh;
-while (my $seq = $seqio_fa->next_seq($seqfh)) {
+while (my $seq = $seqio_fa->next_seq) {
     if ($seq->get_id =~ /^RLG/) {
         say join "\n", ">".$seq->get_id."\t"."Gypsy"."\t"."Helianthus annuus", $seq->get_seq;
     }
