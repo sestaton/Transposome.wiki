@@ -101,6 +101,8 @@ for my $seqs1_k (sort keys %$seqs1) {
 }
 ```
 
+**NOTE:** For a faster solution, I recommend sampling your data (with seqtk or Transposome) and then joining the files with [Pairfq](https://github.com/sestaton/Pairfq).
+
 ### Sorting pairwise matches to graph edges
 
 1. [Test a range of parameters for filtering pairwise matches](#pairfinderex1)
