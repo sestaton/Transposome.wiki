@@ -23,7 +23,7 @@ make install
 
 The last command is optional. You may want to keep this program in a custom location, but it must be in your PATH variable.
 
-The program `formatdb` is also required, and if it is not installed on your system in can be do so with the following commands:
+The program `formatdb` is also required, and if it is not installed on your system in can be done with the following commands:
 
 ```bash
 wget ftp://ftp.ncbi.nlm.nih.gov/blast/executables/release/2.2.14/blast-2.2.14-x64-linux.tar.gz
