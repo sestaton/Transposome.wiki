@@ -1,3 +1,5 @@
+If any of the Transposome tests fail, it may be because you do not have all of the dependencies installed. If you are unsure, just try to install Transposome and see if it is successful.
+
 A modified version of megablast called [mgblast](http://compbio.dfci.harvard.edu/tgi/software/) is required for doing the all vs. all BLAST prior to clustering. This program is used because it is very memory efficient, making it possible to execute many threads with very little resource usage. Below is an example script (assuming Ubuntu as the OS) to download and install mgblast.
 
 ```bash
@@ -38,5 +40,5 @@ The final thing to do is install BerkeleyDB and NCBI BLAST+, which can be done w
 sudo apt-get -y install libdb-dev libdb++-dev ncbi-blast+
 ```
 
-Note that these instructions will have to modified slightly depending on your operating system. If you work the method for installing these programs on another system, please let me know and I'll update this page.
+Note that these instructions will have to modified slightly depending on your operating system. If you work out the method for installing these programs on another system, please let me know and I'll update this page.
 
