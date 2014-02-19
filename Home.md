@@ -4,4 +4,5 @@ For information on how to prepare your data to run the full analysis with Transp
   - [Quick Start](https://github.com/sestaton/Transposome/wiki/Quick-Start)
   - [Tutorial](https://github.com/sestaton/Transposome/wiki/Tutorial)
   - [Troubleshooting](https://github.com/sestaton/Transposome/wiki/Troubleshooting)
+  - [Installing dependencies](https://github.com/sestaton/Transposome/wiki/Installing-dependencies)
   
