@@ -16,10 +16,12 @@ wget ftp://ftp.ncbi.nih.gov/toolbox/ncbi_tools/old/20060507/ncbi.tar.gz && tar x
 ./ncbi/make/makedis.csh 2>&1 > /dev/null
 ./ncbi/make/makedis.csh 2>&1 > /dev/null
 
-## Compile mgblast
+## Compile and install mgblast
 make
 make install
 ```
+
+The last command is optional. You may want to keep this program in a custom location, but it must be in your PATH variable.
 
 The program `formatdb` is also required, and if it is not installed on your system in can be do so with the following commands:
 
