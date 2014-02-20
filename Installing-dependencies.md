@@ -15,8 +15,6 @@ sudo apt-get -y install csh xorg-dev openbox lesstif2-dev
 wget ftp://ftp.ncbi.nih.gov/toolbox/ncbi_tools/old/20060507/ncbi.tar.gz && tar xzf ncbi.tar.gz
 
 ./ncbi/make/makedis.csh 2>&1 > /dev/null
-./ncbi/make/makedis.csh 2>&1 > /dev/null
-./ncbi/make/makedis.csh 2>&1 > /dev/null
 
 ## Compile mgblast
 make
