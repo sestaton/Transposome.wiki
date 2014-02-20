@@ -18,21 +18,13 @@ wget ftp://ftp.ncbi.nih.gov/toolbox/ncbi_tools/old/20060507/ncbi.tar.gz && tar x
 ./ncbi/make/makedis.csh 2>&1 > /dev/null
 ./ncbi/make/makedis.csh 2>&1 > /dev/null
 
-## Compile and install mgblast
+## Compile mgblast
 make
-make install
 ```
 
-The last command is optional. You may want to keep this program in a custom location, but it must be in your PATH variable.
+You may want to keep this program in a custom location, but it must be in your PATH variable.
 
-The program `formatdb` is also required, and if it is not installed on your system in can be done with the following commands:
-
-```bash
-wget ftp://ftp.ncbi.nlm.nih.gov/blast/executables/release/2.2.14/blast-2.2.14-x64-linux.tar.gz
-tar xzf blast-2.2.14-x64-linux.tar.gz
-```
-
-It is important to add the path to the above executables to your PATH variable so the programs can be found by Transposome. 
+The program `formatdb` is also required, and it was compiled with the NCBI Toolkit above. Just add the ncbi '/bin' directory to your PATH so the programs can be found by Transposome. 
 
 The final thing to do is install BerkeleyDB and NCBI BLAST+, which can be done with the following command:
 
