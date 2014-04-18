@@ -14,6 +14,9 @@ mv Makefile.bak Makefile
 sudo apt-get -y install csh xorg-dev openbox lesstif2-dev
 wget ftp://ftp.ncbi.nih.gov/toolbox/ncbi_tools/old/20060507/ncbi.tar.gz && tar xzf ncbi.tar.gz
 
+# yes, this has to be run three times and it is very, very noisy
+./ncbi/make/makedis.csh 2>&1 > /dev/null
+./ncbi/make/makedis.csh 2>&1 > /dev/null
 ./ncbi/make/makedis.csh 2>&1 > /dev/null
 
 ## Compile mgblast
