@@ -1,4 +1,4 @@
-For issues with compiling or getting Transposome to run, see the suggestions below. If there are other issues not listed here, please send me an email or document the issue on the [issue tracker](https://github.com/sestaton/Transposome/issues) page.
+For issues with compiling or getting Transposome installed, see the suggestions below. If there are other issues not listed here, please send me an email or document the issue on the [issue tracker](https://github.com/sestaton/Transposome/issues) page.
 
 ------------------------------------------------------------------------------------------------------------
 ## Troubleshooting issues compiling
@@ -25,4 +25,13 @@ If you attempt to analyze a very large number of sequences, it is possible that 
 
 1. In your configuration file, set the `in_memory` attribute to "0" for better memory conservation.
 2. Downsample your data. There are code examples listed in the section on [choosing the appropriate genome coverage](https://github.com/sestaton/Transposome/wiki/How-to-choose-the-appropriate-genome-coverage-for-Transposome) and in the [Tutorial](https://github.com/sestaton/Transposome/wiki/Tutorial#wiki-seqex1) section for sampling your sequence data.
+
+## Troubleshooting issues installing Perl dependencies
+
+If running `perl Makefile.PL` generates no errors, then it is okay to proceed with building the package. If there are warnings about missing dependencies, you will need to install those first. Installing from CPAN can be problematic because building certain packages may fail. As an example, there is one package that is currently failing to build from CPAN (as of April 18, 2014), so we will install a patched version from Github.
+
+    cpanm --quiet git://github.com/skazakoff/moosex-getopt-usage.git
+    cpanm --quiet git://github.com/sestaton/Transposome.git
+
+Running those two commands should install Transposome without warnings, and you can test the installation by typing `transposome --help`.
 
