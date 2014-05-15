@@ -57,31 +57,31 @@ while (my $seq = $seqio->next_seq) {
         say join "\n", ">".$id."\t"."hAT"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^DTC/) {
-	say join "\n", ">".$id."\t"."CACTA"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."CACTA"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^DTH/) {
-	say join "\n", ">".$id."\t"."PIF/Harbinger"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."PIF/Harbinger"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^DTM/) {
-	say join "\n", ">".$id."\t"."Mutator"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."Mutator"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^DTT/) {
-	say join "\n", ">".$id."\t"."Tc1/Mariner"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."Tc1/Mariner"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^PPP/) {
-	say join "\n", ">".$id."\t"."Penelope"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."Penelope"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^RIL/) {
-	say join "\n", ">".$id."\t"."L1"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."L1"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^RIT/) {
-	say join "\n", ">".$id."\t"."RTE"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."RTE"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^RLX/) {
-	say join "\n", ">".$id."\t"."Unknown_LTR"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."Unknown_LTR"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^RST/) {
-	say join "\n", ">".$id."\t"."tRNA"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."tRNA"."\t"."Helianthus annuus", $nt;
     }
     else {
         # should never get here, but the data may be malformed
