@@ -20,7 +20,7 @@ In the repeat name above, you can see the superfamily (RLC), followed by the fam
 
 That is, underscores instead of hyphens in the repeat name. This is not important, either is fine.
 
-If, for example, you have a library of custom LTR retrotransposons for your species that you would like to use for annotation, you may format this data using the following script:
+If, for example, you have a library of custom repeats for your species that you would like to use for annotation, you may format this data using the following script:
 
 ```perl
 #!/usr/bin/env perl
@@ -36,23 +36,59 @@ my $infile = shift or die $usage;
 my $seqio = Transposome::SeqIO->new( file => $infile );
 
 while (my $seq = $seqio->next_seq) {
-    if ($seq->get_id =~ /^RLG/) {
-        say join "\n", ">".$seq->get_id."\t"."Gypsy"."\t"."Helianthus annuus", $seq->get_seq;
+    # format ID
+    my $id = $seq->get_id;
+    $id =~ s/-|*/_/g;
+
+    # format sequence
+    my $nt = $seq->get_seq;
+    $nt =~ s/.{60}\K/\n/g;
+   
+    if ($id =~ /^RLG/) {
+        say join "\n", ">".$id."\t"."Gypsy"."\t"."Helianthus annuus", $nt;
     }
-    elsif ($seq->get_id =~ /^RLC/) {
-        say join "\n", ">".$seq->get_id."\t"."Copia"."\t"."Helianthus annuus", $seq->get_seq;
+    elsif ($id =~ /^RLC/) {
+        say join "\n", ">".$id."\t"."Copia"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^DHH/) {
+	say join "\n", ">".$id."\t"."Helitron"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^DTA/) {
+	say join "\n", ">".$id."\t"."hAT"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^DTC/) {
+	say join "\n", ">".$id."\t"."CACTA"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^DTH/) {
+	say join "\n", ">".$id."\t"."PIF/Harbinger"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^DTM/) {
+	say join "\n", ">".$id."\t"."Mutator"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^DTT/) {
+	say join "\n", ">".$id."\t"."Tc1/Mariner"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^PPP/) {
+	say join "\n", ">".$id."\t"."Penelope"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^RIL/) {
+	say join "\n", ">".$id."\t"."L1"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^RIT/) {
+	say join "\n", ">".$id."\t"."RTE"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^RLX/) {
+	say join "\n", ">".$id."\t"."Unknown_LTR"."\t"."Helianthus annuus", $nt;
+    }
+    elsif ($id =~ /^RST/) {
+	say join "\n", ">".$id."\t"."tRNA"."\t"."Helianthus annuus", $nt;
     }
     else {
         # should never get here, but the data may be malformed
-        say "\n[ERROR]: ",$seq->get_id," does not seem to match RLG or RLC";
+        say STDERR "\n[ERROR]: ",$seq->get_id," does not seem to match known TE superfamilies";
     }
 }
+
 ```
 
-This could now be added to the RepBase database as follows: 
-
-```bash
-cat your_repeats.fasta RepBase.fasta | sed 's/-/_/g;s/*/_/g' > custom_repeat_library.fasta
-```
-
- and given to Transposome as your repeat database. The `sed` command is important, as RepBase identifiers by default will cause problems with BLAST+.
+Formatting the ID to remove certain characters (for example, "*" and "-") is important because RepBase identifiers by default will cause problems with BLAST+.
