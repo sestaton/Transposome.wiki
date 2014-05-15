@@ -51,10 +51,10 @@ while (my $seq = $seqio->next_seq) {
         say join "\n", ">".$id."\t"."Copia"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^DHH/) {
-	say join "\n", ">".$id."\t"."Helitron"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."Helitron"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^DTA/) {
-	say join "\n", ">".$id."\t"."hAT"."\t"."Helianthus annuus", $nt;
+        say join "\n", ">".$id."\t"."hAT"."\t"."Helianthus annuus", $nt;
     }
     elsif ($id =~ /^DTC/) {
 	say join "\n", ">".$id."\t"."CACTA"."\t"."Helianthus annuus", $nt;
