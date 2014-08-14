@@ -1,8 +1,8 @@
-For information on how to prepare your data to run the full analysis with Transposome, take a look at the [Quick Start](https://github.com/sestaton/Transposome/wiki/Quick-Start) page. If you are interested in using Transposome to create your own analysis pipelines, see the [Tutorial](https://github.com/sestaton/Transposome/wiki/Tutorial) section, which contains numerous examples. If you are having problems getting Transposome to compile or run, see the [Troubleshooting](https://github.com/sestaton/Transposome/wiki/Troubleshooting) page. For advanced users, you can contact me if you are interested in extending or modifying Transposome or just fork the repo and modify things to your needs. 
+For information on how to prepare your data to run the full analysis with Transposome, take a look at the [Quick Start](https://github.com/sestaton/Transposome/wiki/Quick-Start) page. If you are interested in using Transposome to create your own analysis pipelines, see the [API Tutorial](https://github.com/sestaton/Transposome/wiki/API-Tutorial) section, which contains numerous examples. If you are having problems getting Transposome to compile or run, see the [Troubleshooting](https://github.com/sestaton/Transposome/wiki/Troubleshooting) page. For advanced users, you can contact me if you are interested in extending or modifying Transposome or just fork the repo and modify things to your needs. 
 
 ### Table of Contents
   - [Quick Start](https://github.com/sestaton/Transposome/wiki/Quick-Start)
-  - [Tutorial](https://github.com/sestaton/Transposome/wiki/Tutorial)
+  - [API Tutorial](https://github.com/sestaton/Transposome/wiki/API-Tutorial)
   - [Troubleshooting](https://github.com/sestaton/Transposome/wiki/Troubleshooting)
   - [Installing dependencies](https://github.com/sestaton/Transposome/wiki/Installing-dependencies)
   
