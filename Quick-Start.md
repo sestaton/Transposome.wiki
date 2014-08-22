@@ -14,7 +14,7 @@ The use of the `transposome` is intended to be simple and fun, and there are no 
     annotation_input:
       - repeat_database:  RepBase1801_sunflower_repeats.fasta
     annotation_options:
-      - cluster_size:     500
+      - cluster_size:     100
       - blast_evalue:     10
     output:
       - run_log_file:       sunflower_500k_transposome_run_log.txt
