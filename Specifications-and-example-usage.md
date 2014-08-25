@@ -70,20 +70,19 @@ qsub -q queue -pe thread 4 transposome.sh
 Note that "queue" would have to be a real queue name, and we specify 4 threads since we chose 2 CPUs X 2 threads in the configuration. When the process completes, which takes about 10 min. for 100k reads with maize, we should see our results in the output directory we specified in the configuration:
 
     $ ll maize_transposome_results_out_100k_8-21
-ll maize_transposome_results_out_100k_s56_8-21_def/
-total 579684
--rw-r--r-- 1 statonse jmblab     26680 Aug 21 17:15 maize_cluster_report_100k_8-5_annotations_summary.tsv
--rw-r--r-- 1 statonse jmblab      6808 Aug 21 17:15 maize_cluster_report_100k_8-5_annotations.tsv
--rw-r--r-- 1 statonse jmblab     22820 Aug 21 17:10 maize_cluster_report_100k_8-5_singletons_annotations_summary.tsv
--rw-r--r-- 1 statonse jmblab   1160693 Aug 21 17:10 maize_cluster_report_100k_8-5_singletons_annotations.tsv
--rw-r--r-- 1 statonse jmblab     39793 Aug 21 17:10 maize_cluster_report_100k_8-5.txt
--rw-r--r-- 1 statonse jmblab      3615 Aug 21 17:15 maize_log_100k_8-5.txt
--rw-r--r-- 1 statonse jmblab 399792759 Aug 21 16:54 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast.bln
-drwx--x--x 2 statonse jmblab      4096 Aug 21 17:10 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25
-drwx--x--x 2 statonse jmblab     12288 Aug 21 17:15 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25_annotations
--rw-r--r-- 1 statonse jmblab  61123811 Aug 21 17:08 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.cls.membership.txt
--rw-r--r-- 1 statonse jmblab  93489414 Aug 21 16:57 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.hs
--rw-r--r-- 1 statonse jmblab   1993723 Aug 21 16:56 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.idx
--rw-r--r-- 1 statonse jmblab  34326599 Aug 21 16:57 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.int
--rw-r--r-- 1 statonse jmblab   1553498 Aug 21 17:10 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_merged_08_21_2014_17_09_25.cls
--rw-r--r-- 1 statonse jmblab      1365 Aug 21 17:02 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.tree.log
+    total 579684
+    -rw-r--r-- 1 statonse jmblab     26680 Aug 21 17:15 maize_cluster_report_100k_8-5_annotations_summary.tsv
+    -rw-r--r-- 1 statonse jmblab      6808 Aug 21 17:15 maize_cluster_report_100k_8-5_annotations.tsv
+    -rw-r--r-- 1 statonse jmblab     22820 Aug 21 17:10 maize_cluster_report_100k_8-5_singletons_annotations_summary.tsv
+    -rw-r--r-- 1 statonse jmblab   1160693 Aug 21 17:10 maize_cluster_report_100k_8-5_singletons_annotations.tsv
+    -rw-r--r-- 1 statonse jmblab     39793 Aug 21 17:10 maize_cluster_report_100k_8-5.txt
+    -rw-r--r-- 1 statonse jmblab      3615 Aug 21 17:15 maize_log_100k_8-5.txt
+    -rw-r--r-- 1 statonse jmblab 399792759 Aug 21 16:54 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast.bln
+    drwx--x--x 2 statonse jmblab      4096 Aug 21 17:10 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25
+    drwx--x--x 2 statonse jmblab     12288 Aug 21 17:15 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25_annotations
+    -rw-r--r-- 1 statonse jmblab  61123811 Aug 21 17:08 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.cls.membership.txt
+    -rw-r--r-- 1 statonse jmblab  93489414 Aug 21 16:57 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.hs
+    -rw-r--r-- 1 statonse jmblab   1993723 Aug 21 16:56 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.idx
+    -rw-r--r-- 1 statonse jmblab  34326599 Aug 21 16:57 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.int
+    -rw-r--r-- 1 statonse jmblab   1553498 Aug 21 17:10 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_merged_08_21_2014_17_09_25.cls
+    -rw-r--r-- 1 statonse jmblab      1365 Aug 21 17:02 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.tree.log
