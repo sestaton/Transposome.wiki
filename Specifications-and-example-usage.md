@@ -96,20 +96,26 @@ Note that "queue" would have to be a real queue name, and we specify 4 threads s
 
 The above command shows that the `transposome` command will produce 13 files and 2 directories in the output directory specified. This may seem overwhelming at first, but note that one of these files contains a summary of the repeat content of the genome and all the other files are there for analyzing features of specific clusters, or inspecting the annotation results, for example. Let's look at the annotation summary file first, since this is file that contains the most interesting results.
 
-    $ head maize_cluster_report_100k_8-21_annotations_summary.tsv
+    $ head -3 maize_cluster_report_100k_8-21_annotations_summary.tsv
     ReadNum	Superfamily	Family	ReadCt/ReadsWithHit	HitPerc	GenomePerc
     100000	Copia	RLC_ji	8779/45004	0.195071549196	0.135699572482705
     100000	Copia	RLC_opie	6609/45004	0.146853613012	0.102157247355668
-    100000	Gypsy	RLG_cinful	6005/45004	0.133432583770	0.0928210425737628
-    100000	Gypsy	RLG_huck	4969/45004	0.110412407786	0.076807287352253
-    100000	Gypsy	RLG_flip	2776/45004	0.061683405919	0.0429094444934932
-    100000	Gypsy	RLG_prem	1950/45004	0.043329481824	0.0301417207360474
-    100000	Gypsy	RLG_xilon	1490/45004	0.033108168163	0.0230313661009093
-    100000	Gypsy	RLG_grande	1185/45004	0.026330992801	0.0183168918320876
-    100000	Gypsy	RLG_gyma	1145/45004	0.025442182917	0.0176986001243819
 
 The annotation summary file contains list of repeat families ordered by genomic abundance, with the top line giving the most abundant family. Below is an explanation of each field in this file.
 
 ReadNum | Superfamily | Family | ReadCt/ReadsWithHit | HitPerc | GenomePerc
 ----- | ----- | ----- | ----- | ----- | -----
 The number of input reads to the analysis | The superfamily of the family for that level of genomic abundance | The transposable element family for that level of genomic abundance | The exact number of reads for that family and the total number of reads with an annotation | The percent of clustered reads with an annotation | The genomic abundance of that family, correct for by the number of singletons
+
+The next file is the cluster annotations file.
+
+    $ head -3 maize_cluster_report_100k_8-5_annotations.tsv 
+Cluster	Read_count	Type	Class	Superfamily	Family	Top_hit	Top_hit_perc
+singletons	13430	transposable_element	ltr_retrotransposon	Copia	RLC_giepum	RLC_giepum_AC211251-11074	0.04
+CL1	1566	transposable_element	ltr_retrotransposon	Copia	RLC_ji	RLC_ji_AC213834-12382	0.11
+
+This file gives a listing of annotations for each cluster in descending order by size, with the singleton sequences typically being more abundant than the largest cluster (as shown above). Below are the specifications for this file:
+
+Cluster	| Read_count | Type | Class | Superfamily| Family | Top_hit| Top_hit_perc
+--- | --- | --- | --- | --- | --- | --- | ---
+The cluster name, where CL stands for "cluster" and the number is the cluster number | The number of sequence reads in the cluster | The most repeat type that cluster | The TE class | The TE superfamily | The TE family |  The top BLAST hit of the cluster | The percentage of the cluster that is the top hit specifically
