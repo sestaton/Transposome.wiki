@@ -79,8 +79,7 @@ Note that "queue" would have to be a real queue name, and we specify 4 threads s
     maize_log_100k_8-5.txt 
     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast.bln 
     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25 
-  
-SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25_annotations 
+     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25_annotations 
     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.cls.membership.txt 
     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.hs 
     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.idx 
