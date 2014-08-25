@@ -69,20 +69,21 @@ qsub -q queue -pe thread 4 transposome.sh
 
 Note that "queue" would have to be a real queue name, and we specify 4 threads since we chose 2 CPUs X 2 threads in the configuration. When the process completes, which takes about 10 min. for 100k reads with maize, we should see our results in the output directory we specified in the configuration:
 
-    $ ll maize_transposome_results_out_100k_8-21
-    total 579684
-    26680 Aug 21 17:15 maize_cluster_report_100k_8-5_annotations_summary.tsv
-    6808 Aug 21 17:15 maize_cluster_report_100k_8-5_annotations.tsv
-    22820 Aug 21 17:10 maize_cluster_report_100k_8-5_singletons_annotations_summary.tsv
-    1160693 Aug 21 17:10 maize_cluster_report_100k_8-5_singletons_annotations.tsv
-    39793 Aug 21 17:10 maize_cluster_report_100k_8-5.txt
-    3615 Aug 21 17:15 maize_log_100k_8-5.txt
-    399792759 Aug 21 16:54 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast.bln
-    4096 Aug 21 17:10 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25
-    12288 Aug 21 17:15 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25_annotations
-    61123811 Aug 21 17:08 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.cls.membership.txt
-    93489414 Aug 21 16:57 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.hs
-    1993723 Aug 21 16:56 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.idx
-    34326599 Aug 21 16:57 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.int
-    1553498 Aug 21 17:10 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_merged_08_21_2014_17_09_25.cls
-    1365 Aug 21 17:02 SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.tree.log
+    $ cd maize_transposome_results_out_100k_8-21
+    $ ls | xargs stat --printf "%n \n"
+    maize_cluster_report_100k_8-5_annotations_summary.tsv 
+    maize_cluster_report_100k_8-5_annotations.tsv 
+    maize_cluster_report_100k_8-5_singletons_annotations_summary.tsv 
+    maize_cluster_report_100k_8-5_singletons_annotations.tsv 
+    maize_cluster_report_100k_8-5.txt 
+    maize_log_100k_8-5.txt 
+    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast.bln 
+    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25 
+  
+SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25_annotations 
+    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.cls.membership.txt 
+    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.hs 
+    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.idx 
+    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.int 
+    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_merged_08_21_2014_17_09_25.cls 
+    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.tree.log
