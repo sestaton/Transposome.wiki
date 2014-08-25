@@ -1,4 +1,9 @@
-This guide describes the files and formats produced by Transposome. The naming convention for the output files is chosen by the user, and is taken from the configuration file. First, we will look at a configuration file and describe each field. Next, we will execute the program `transposome` provided the configuration we will use, and then we will take a look at each file generated. Here is an example configuration file:
+This guide describes the files and formats produced by Transposome. The naming convention for the output files is chosen by the user, and is taken from the configuration file. First, we will look at a configuration file and describe each field. Next, we will execute the program `transposome` provided the configuration we will use, and then we will take a look at each file generated. 
+
+--------------------------------------------------------------------------------------------------------------
+**Configuration**
+
+Here is an example configuration file:
 
     blast_input:
       - sequence_file:      SRR486236_trimmed_filteredall_100k_interl.fasta
@@ -86,3 +91,5 @@ Note that "queue" would have to be a real queue name, and we specify 4 threads s
     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.int 
     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_merged_08_21_2014_17_09_25.cls 
     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.tree.log
+
+--------------------------------------------------------------------------------------------------------------
