@@ -110,9 +110,9 @@ The number of input reads to the analysis | The superfamily of the family for th
 The next file is the cluster annotations file.
 
     $ head -3 maize_cluster_report_100k_8-5_annotations.tsv 
-Cluster	Read_count	Type	Class	Superfamily	Family	Top_hit	Top_hit_perc
-singletons	13430	transposable_element	ltr_retrotransposon	Copia	RLC_giepum	RLC_giepum_AC211251-11074	0.04
-CL1	1566	transposable_element	ltr_retrotransposon	Copia	RLC_ji	RLC_ji_AC213834-12382	0.11
+    Cluster	Read_count	Type	Class	Superfamily	Family	Top_hit	Top_hit_perc
+    singletons	13430	transposable_element	ltr_retrotransposon	Copia	RLC_giepum	    RLC_giepum_AC211251-11074	0.04
+    CL1	1566	transposable_element	ltr_retrotransposon	Copia	RLC_ji	RLC_ji_AC213834-12382	0.11
 
 This file gives a listing of annotations for each cluster in descending order by size, with the singleton sequences typically being more abundant than the largest cluster (as shown above). Below are the specifications for this file:
 
