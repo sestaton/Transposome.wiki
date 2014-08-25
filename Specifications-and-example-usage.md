@@ -27,8 +27,6 @@ Here is an example configuration file:
 
 This file is in [YAML](http://en.wikipedia.org/wiki/YAML) format and has five sections: *blast_input*, *clustering_options*, *annotation_input*, *annotation_options*, and *output*. Each of these sections contains a list of key/value pairs which describe the options for part of the analysis or input/output files. Only the value (the right-hand field) should be modified. 
 
---------------------------------------------------------------------------------------------------------------
-
 Here is a detailed description of this example configuration broken down by section:
 
 *blast_input*
@@ -55,6 +53,7 @@ Here is a detailed description of this example configuration broken down by sect
 - cluster_log_file - (*string*) - This file will be used to store the clustering and annotation results. Note that all the annotation files will be generated from this file base name (Explained below). 
 
 --------------------------------------------------------------------------------------------------------------
+### Running transposome
 
 The input sequence file and the repeat database are assumed to be in the working directory in the above example. The full PATH to those files must be specified if they are not in the working directory. Here is how we would execute `transposome` with the above configuration (which we will call "transposome_maize.yml"):
 
@@ -93,3 +92,7 @@ Note that "queue" would have to be a real queue name, and we specify 4 threads s
     SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.tree.log
 
 --------------------------------------------------------------------------------------------------------------
+###Transposome output
+
+The above command shows that the `transposome` command will produce 13 files and 2 directories in the output directory specified. This may seem overwhelming at first, but note that one of these files contains a summary of the repeat content of the genome and all the other files are there for analyzing features of specific contents, or inspecting the cluster results, for example.
+
