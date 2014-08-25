@@ -1,7 +1,7 @@
 This guide describes the files and formats produced by Transposome. The naming convention for the output files is chosen by the user, and is taken from the configuration file. First, we will look at a configuration file and describe each field. Next, we will execute the program `transposome` provided the configuration we will use, and then we will take a look at each file generated. Here is an example configuration file:
 
     blast_input:
-      - sequence_file:      SRR486236_trimmed_filteredall_100k_s56_interl.fasta
+      - sequence_file:      SRR486236_trimmed_filteredall_100k_interl.fasta
       - sequence_num:       10000
       - cpu:                2
       - thread:             2
@@ -20,11 +20,33 @@ This guide describes the files and formats produced by Transposome. The naming c
       - run_log_file:       maize_log_100k_8-21.txt
       - cluster_log_file:   maize_cluster_report_100k_8-21.txt
 
-This file is in [YAML](http://en.wikipedia.org/wiki/YAML) and five sections: *blast_input*, *clustering_options*, *annotation_input*, *annotation_options*, and *output*. Each of these sections contains a list of key/value pairs which describe the options for part of the analysis or input/output files. Only the value (the right-hand field) should be modified. 
+This file is in [YAML](http://en.wikipedia.org/wiki/YAML) format and has five sections: *blast_input*, *clustering_options*, *annotation_input*, *annotation_options*, and *output*. Each of these sections contains a list of key/value pairs which describe the options for part of the analysis or input/output files. Only the value (the right-hand field) should be modified. 
 
 Here is a detailed description of this example configuration broken down by section:
+
 *blast_input*
-- sequence_file - This is the sequence reads to be used for finding repeats. Typically, this data would be quality trimmed and contaminants (DNA from non-target species, organelles, etc.) would be removed.
-- sequence_num - This is the number of reads to be analyzed for similarity by each thread in the all vs. all BLAST steop. It should be set to a number less than the number of reads, ideally something that is equally divisible by the number of reads and thread level so all CPUs are used. If running a serial analysis (i.e., 1 CPU and 1 thread) just leave this as the default value.
-- cpu - The number of CPUs to be used by each thread in the all vs. all BLAST step, and the number of CPUs that will be used during the annotation step.
-- thread -  The number of threads to use during the all vs. all BLAST step. *IMPORTANT:* the number of CPUs used will be `thread x cpu` so choose this number carefully. See the wiki entry on [setting the appropriate thread level](https://github.com/sestaton/Transposome/wiki/Choosing-the-appropriate-thread-level) for more information.
+- sequence_file - (*string*) This is the sequence reads to be used for finding repeats. Typically, this data would be quality trimmed and contaminants (DNA from non-target species, organelles, etc.) would be removed.
+- sequence_num - (*int*) This is the number of reads to be analyzed for similarity by each thread in the all vs. all BLAST step. It should be set to a number less than the number of reads, ideally something that is equally divisible by the number of reads and thread level so all CPUs are used. If running a serial analysis (i.e., 1 CPU and 1 thread) just leave this as the default value.
+- cpu - (*int*) The number of CPUs to be used by each thread in the all vs. all BLAST step, and the number of CPUs that will be used during the annotation step.
+- thread -  (*int*) The number of threads to use during the all vs. all BLAST step. *IMPORTANT:* the number of CPUs used will be `thread x cpu` so choose this number carefully. See the wiki entry on [setting the appropriate thread level](https://github.com/sestaton/Transposome/wiki/Choosing-the-appropriate-thread-level) for more information.
+
+*clustering_options*
+- in_memory - (*Bool* - 0/1) This specifies whether the method for finding pairs in the graph should perform all calculations in RAM vs. using an index on-disk. The options are 1 for yes, or 0 for no. This should almost always be left set to 1 unless computer memory limitations become an issue because the analysis would complete much faster.
+- percent_identity - (*int*) This specifies the percent match between two pairs required to keep a match. This option typically has little impact on the results, but in may be informative to vary this and compare the results from other parameter settings.
+- fraction_coverage - (*float*) - The fraction of overlap between two reads required to keep a match. Similar to the percent_identity option, this usually has little impact on the results but it may be informative to vary this from the default of 0.55.
+- merge_threshold - (*int*) The number of paired-end reads required to be split between two clusters in order for them to be merged. This should be set to a fraction to a small fraction of the total reads such as 0.0001 or 0.001. This option can often have a large impact on the clustering results and an evaluation of this parameter on the results in advised.
+
+*annotation_input*
+- repeat_database - (*string*) The FASTA file of sequences, typically transposable elements from a closely related species, to be used for annotation.
+
+*annotation_options*
+- cluster_size - (*int*) The minimum cluster size, in terms of read number, to be used for annotation. Setting this parameter to a larger value will result in faster run times, but fewer clusters being annotated, while setting this parameter to less than 100 has very little impact on the results.
+- blast_evalue - (*double*) The expectation value cutoff used for the BLAST annotation step. This can be set to a smaller value to refine the results, but has little impact. The default of 10 is advised.
+
+*output*
+- run_log_file - (*string*) The file to log the progress and results of Transposome. It is advised to set this to something unique reflecting the date, species, and parameter set.
+- cluster_log_file - (*string*) - This file will be used to store the clustering and annotation results. Note that all the annotation files will be generated from this file base name (Explained below). 
+
+The input sequence file and the repeat database are assumed to be in the working directory in the above example. The full PATH to those files must be specified if they are not in the working directory. Here is how we would execute `transposome` with the above configuration:
+
+    $ ls
