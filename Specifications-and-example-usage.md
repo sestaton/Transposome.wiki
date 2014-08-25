@@ -75,24 +75,41 @@ Note that "queue" would have to be a real queue name, and we specify 4 threads s
 
     $ cd maize_transposome_results_out_100k_8-21
     $ ls | xargs stat --printf "%n \n"
-    maize_cluster_report_100k_8-5_annotations_summary.tsv 
-    maize_cluster_report_100k_8-5_annotations.tsv 
-    maize_cluster_report_100k_8-5_singletons_annotations_summary.tsv 
-    maize_cluster_report_100k_8-5_singletons_annotations.tsv 
-    maize_cluster_report_100k_8-5.txt 
-    maize_log_100k_8-5.txt 
-    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast.bln 
-    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25 
-    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25_annotations 
-    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.cls.membership.txt 
-    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.hs 
-    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.idx 
-    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.int 
-    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain_merged_08_21_2014_17_09_25.cls 
-    SRR486236_trimmed_filteredall_100k_s56_interl_allvall_blast_louvain.tree.log
+    maize_cluster_report_100k_8-21_annotations_summary.tsv 
+    maize_cluster_report_100k_8-21_annotations.tsv 
+    maize_cluster_report_100k_8-21_singletons_annotations_summary.tsv 
+    maize_cluster_report_100k_8-21_singletons_annotations.tsv 
+    maize_cluster_report_100k_8-21.txt 
+    maize_log_100k_8-21.txt 
+    SRR486236_trimmed_filteredall_100k_interl_allvall_blast.bln 
+    SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25 
+    SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain_cls_fasta_files_08_21_2014_17_09_25_annotations 
+    SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain.cls.membership.txt 
+    SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain.hs 
+    SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain.idx 
+    SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain.int 
+    SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain_merged_08_21_2014_17_09_25.cls 
+    SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain.tree.log
 
 --------------------------------------------------------------------------------------------------------------
 ###Transposome output
 
-The above command shows that the `transposome` command will produce 13 files and 2 directories in the output directory specified. This may seem overwhelming at first, but note that one of these files contains a summary of the repeat content of the genome and all the other files are there for analyzing features of specific contents, or inspecting the cluster results, for example.
+The above command shows that the `transposome` command will produce 13 files and 2 directories in the output directory specified. This may seem overwhelming at first, but note that one of these files contains a summary of the repeat content of the genome and all the other files are there for analyzing features of specific clusters, or inspecting the annotation results, for example. Let's look at the annotation summary file first, since this is file that contains the most interesting results.
 
+    $ head maize_cluster_report_100k_8-21_annotations_summary.tsv
+    ReadNum	Superfamily	Family	ReadCt/ReadsWithHit	HitPerc	GenomePerc
+    100000	Copia	RLC_ji	8779/45004	0.195071549196	0.135699572482705
+    100000	Copia	RLC_opie	6609/45004	0.146853613012	0.102157247355668
+    100000	Gypsy	RLG_cinful	6005/45004	0.133432583770	0.0928210425737628
+    100000	Gypsy	RLG_huck	4969/45004	0.110412407786	0.076807287352253
+    100000	Gypsy	RLG_flip	2776/45004	0.061683405919	0.0429094444934932
+    100000	Gypsy	RLG_prem	1950/45004	0.043329481824	0.0301417207360474
+    100000	Gypsy	RLG_xilon	1490/45004	0.033108168163	0.0230313661009093
+    100000	Gypsy	RLG_grande	1185/45004	0.026330992801	0.0183168918320876
+    100000	Gypsy	RLG_gyma	1145/45004	0.025442182917	0.0176986001243819
+
+The annotation summary file contains list of repeat families ordered by genomic abundance, with the top line giving the most abundant family. Below is an explanation of each field in this file.
+
+ReadNum | Superfamily | Family | ReadCt/ReadsWithHit | HitPerc | GenomePerc
+--- | --- | --- | --- | --- | ---
+The number of input reads to the analysis | The superfamily of the family for that level of genomic abundance | The transposable element family for that level of genomic abundance | The exact number of reads for that family and the total number of reads with an annotation | The percent of clustered reads with an annotation | The genomic abundance of that family, correct for by the number of singletons
