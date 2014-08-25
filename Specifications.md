@@ -5,7 +5,7 @@ This guide describes the files and formats produced by Transposome. The naming c
       - sequence_num:       10000
       - cpu:                2
       - thread:             2
-      - output_directory:   maize_transposome_results_out_100k_s56_8-21
+      - output_directory:   maize_transposome_results_out_100k_8-21
     clustering_options:
       - in_memory:          1
       - percent_identity:   90
@@ -21,6 +21,8 @@ This guide describes the files and formats produced by Transposome. The naming c
       - cluster_log_file:   maize_cluster_report_100k_8-21.txt
 
 This file is in [YAML](http://en.wikipedia.org/wiki/YAML) format and has five sections: *blast_input*, *clustering_options*, *annotation_input*, *annotation_options*, and *output*. Each of these sections contains a list of key/value pairs which describe the options for part of the analysis or input/output files. Only the value (the right-hand field) should be modified. 
+
+--------------------------------------------------------------------------------------------------------------
 
 Here is a detailed description of this example configuration broken down by section:
 
@@ -47,6 +49,24 @@ Here is a detailed description of this example configuration broken down by sect
 - run_log_file - (*string*) The file to log the progress and results of Transposome. It is advised to set this to something unique reflecting the date, species, and parameter set.
 - cluster_log_file - (*string*) - This file will be used to store the clustering and annotation results. Note that all the annotation files will be generated from this file base name (Explained below). 
 
-The input sequence file and the repeat database are assumed to be in the working directory in the above example. The full PATH to those files must be specified if they are not in the working directory. Here is how we would execute `transposome` with the above configuration:
+--------------------------------------------------------------------------------------------------------------
 
-    $ ls
+The input sequence file and the repeat database are assumed to be in the working directory in the above example. The full PATH to those files must be specified if they are not in the working directory. Here is how we would execute `transposome` with the above configuration (which we will call "transposome_maize.yml"):
+
+```bash
+#!/bin/bash
+
+cd `pwd`
+
+transposome --config transposome_maize.yml
+```
+
+We put this command in a Bash script (and call it "transposome.sh") so that it can be submitted to a queuing system, or executed at the command line. Here is how we would submit this to the queue (using SGE):
+
+```bash
+qsub -q queue -pe thread 4 transposome.sh
+```
+
+Note that "queue" would have to be a real node name, and is just an example, and we specify 4 threads since we chose 2 CPUs X 2 threads in the configuration. When the process completes, which takes about 10 min. for 100k reads with maize, we should see our results in the output directory we specified in the configuration:
+
+    $ ll maize_transposome_results_out_100k_8-21
