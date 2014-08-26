@@ -118,4 +118,18 @@ This file gives a listing of annotations for each cluster in descending order by
 
 Cluster	      | Read_count       | Type       | Class       | Superfamily      | Family       | Top_hit      | Top_hit_perc
 ---           | ---              | ---        | ---         | ---              | ---          | ---          | ---
-The cluster name, where CL stands for "cluster" and the number is the cluster number | The number of sequence reads in the cluster | The most repeat type that cluster | The TE class | The TE superfamily | The TE family |  The top BLAST hit of the cluster | The percentage of the cluster that is the top hit specifically
+The cluster name, where CL stands for "cluster" and the number is the cluster number       | The number of sequence reads in the cluster       | The most repeat type that cluster       | The TE class       | The TE superfamily       | The TE family       |  The top BLAST hit of the cluster       | The percentage of the cluster that is the top hit specifically
+
+The output files with "singleton" in the name provide descriptions of singleton, or non-clustered, sequences. These files tell us about the low-copy TE sequences in the genome. The file singleton file ending with "*annotations.tsv" is simply a tab-delimited BLAST report of all singleton reads, so we will skip the description of that file. The singletons summary file (ending with "*annotations_summary.tsv") provides a listing of TE family abundance in the singleton sequences, listed in descending rank order.
+
+    $ head -3 maize_cluster_report_100k_8-21_singletons_annotations_summary.tsv 
+    RLG_doke_AC197224-5479	433	0.03
+    RLC_ji_AC209892-10463	428	0.03
+    RLC_giepum_AC211251-11074	390	0.03
+
+The specification of the file is shown below.
+
+TE family | ReadCt | SingletonPerc
+--- | --- | ---
+The TE family name | The number of singleton reads | The percentage of all the singleton reads
+
