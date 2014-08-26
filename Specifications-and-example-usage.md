@@ -105,7 +105,7 @@ The annotation summary file contains list of repeat families ordered by genomic 
 
 ReadNum | Superfamily | Family | ReadCt/ReadsWithHit | HitPerc | GenomePerc
 ----- | ----- | ----- | ----- | ----- | -----
-The number of input reads to the analysis | The superfamily of the family for that level of genomic abundance | The transposable element family for that level of genomic abundance | The exact number of reads for that family and the total number of reads with an annotation | The percent of clustered reads with an annotation | The genomic abundance of that family, correct for by the number of singletons
+The number of input reads to the analysis       | The superfamily of the family for that level of genomic abundance       | The transposable element family for that level of genomic abundance       | The exact number of reads for that family and the total number of reads with an annotation       | The percent of clustered reads with an annotation       | The genomic abundance of that family, correct for by the number of singletons
 
 The next file is the cluster annotations file.
 
