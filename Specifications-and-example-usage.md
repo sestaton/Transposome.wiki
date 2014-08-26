@@ -116,6 +116,6 @@ The next file is the cluster annotations file.
 
 This file gives a listing of annotations for each cluster in descending order by size, with the singleton sequences typically being more abundant than the largest cluster (as shown above). Below are the specifications for this file:
 
-Cluster	| Read_count | Type | Class | Superfamily| Family | Top_hit| Top_hit_perc
---- | --- | --- | --- | --- | --- | --- | ---
+Cluster	      | Read_count       | Type       | Class       | Superfamily      | Family       | Top_hit      | Top_hit_perc
+---           | ---              | ---        | ---         | ---              | ---          | ---          | ---
 The cluster name, where CL stands for "cluster" and the number is the cluster number | The number of sequence reads in the cluster | The most repeat type that cluster | The TE class | The TE superfamily | The TE family |  The top BLAST hit of the cluster | The percentage of the cluster that is the top hit specifically
