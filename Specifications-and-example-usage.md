@@ -92,7 +92,7 @@ Note that "queue" would have to be a real queue name, and we specify 4 threads s
     SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain.tree.log
 
 --------------------------------------------------------------------------------------------------------------
-###Transposome output
+###Transposome annotations
 
 The above command shows that the `transposome` command will produce 13 files and 2 directories in the output directory specified. This may seem overwhelming at first, but note that one of these files contains a summary of the repeat content of the genome and all the other files are there for analyzing features of specific clusters, or inspecting the annotation results, for example. Let's look at the annotation summary file first, since this is file that contains the most interesting results.
 
@@ -127,9 +127,19 @@ The output files with "singleton" in the name provide descriptions of singleton,
     RLC_ji_AC209892-10463	428	0.03
     RLC_giepum_AC211251-11074	390	0.03
 
-The specification of the file is shown below.
+The specification of the singletons annotation summary file is shown below.
 
 TE family | ReadCt | SingletonPerc
 --- | --- | ---
 The TE family name | The number of singleton reads | The percentage of all the singleton reads
 
+The annotation files described thus far are of primary interest, and what is described next are files related to the clustering results. Note that unless you are interested in the implementation details of Transposome, or are interested in diagnosing your results, what follows will be of limited use. 
+
+--------------------------------------------------------------------------------------------------------------
+##Clustering results
+
+There are seven files that are produced during the all vs. all BLAST comparison and clustering process. The first file (ending with "*.bln) is simply a tab-delimited BLAST file and this format is described elsewhere. This file is provided for advanced users who may wish to adjust the pair-finding process without redoing the entire BLAST process.
+
+Three files are produced by Transposome from the BLAST output. The first ends with ".hs" and this contains the sequence pairs and edge weights. The next two files (".int" and ".idx") are formatted for Louvain clustering, and to allow transferring the clustering input back to the actual read names. The exact details of the clustering process are stored in the "*tree.log" file, and the "*cls.membership.txt" and "*.cls" files contain the clustering results. The latter files are meant to be consumed computationally, and are thus not human-readable. Easy to read clustering progress and results are listed in the log file specified in the configuration and the clustering report (also specified in the configuration), respectively.
+
+Lastly, there are two directories of results. One contains the FASTA files of each cluster, and the other contains annotations of each cluster. Note that these annotation results are already described above, and summarized, so there is not need to script a solution to perform this task. These results are included for diagnosing the results, and to easily perform additional analyses on specific clusters without the need to write any code.
