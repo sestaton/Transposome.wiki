@@ -56,7 +56,7 @@ say STDERR "There are $seqct sequences in $infile.";
 
 ## retrieve a specific record, here the 'some_id_1' sequence
 if (exists $seqs->{'some_id_1'}) {
-    say join "\n", ">some_id_1", $seq->{'some_id_1'};
+    say join "\n", ">some_id_1", $seqs->{'some_id_1'};
 }
 
 ```
