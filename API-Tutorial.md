@@ -55,10 +55,8 @@ my ($seqs, $seqct) = $seq_obj->store_seq;
 say STDERR "There are $seqct sequences in $infile.";
 
 ## retrieve a specific record, here the 'some_id_1' sequence
-while (my ($id, $seq) = each %$seqs) {
-    if ($id eq 'some_id_1') {
-        say join "\n", ">".$id, $seq;
-    }
+if (exists $seqs->{'some_id_1'}) {
+    say join "\n", ">some_id_1", $seq->{'some_id_1'};
 }
 
 ```
