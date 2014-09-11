@@ -11,6 +11,7 @@ dir=`pwd`
 sed "s,NCBIDIR = .*,NCBIDIR = $dir/ncbi," Makefile > Makefile.bak
 mv Makefile.bak Makefile
 
+# in the following command, omit lesstif2-dev on Ubuntu 14.04
 sudo apt-get -y install csh xorg-dev openbox lesstif2-dev
 wget ftp://ftp.ncbi.nih.gov/toolbox/ncbi_tools/old/20060507/ncbi.tar.gz && tar xzf ncbi.tar.gz
 
@@ -33,5 +34,6 @@ The final thing to do is install BerkeleyDB and NCBI BLAST+, which can be done w
 sudo apt-get -y install libdb-dev libdb++-dev ncbi-blast+
 ```
 
+*PORTABILITY*
 Note that these instructions will have to be modified slightly depending on your operating system. If you work out the method for installing these programs on another system, please let me know and I'll update this page.
 
