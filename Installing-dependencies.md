@@ -34,6 +34,6 @@ The final thing to do is install BerkeleyDB and NCBI BLAST+, which can be done w
 sudo apt-get -y install libdb-dev libdb++-dev ncbi-blast+
 ```
 
-## PORTABILITY ISSUES
-Note that these instructions will have to be modified slightly depending on your operating system. If you work out the method for installing these programs on another system, please let me know and I'll update this page.
+**POTENTIAL CONFLICTS**
+Note that these instructions may have to be modified slightly depending on your operating system. If you run into any issues please let me know and I'll be happy to help. Alternatively, if you work out the method for installing these programs on another system, please let me know and I'll update this page.
 
