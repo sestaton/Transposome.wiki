@@ -30,8 +30,14 @@ If you attempt to analyze a very large number of sequences, it is possible that 
 
 If running `perl Makefile.PL` generates no errors, then it is okay to proceed with building the package. If there are warnings about missing dependencies, you will need to install those first. Installing from CPAN can be problematic because building certain packages may fail. As an example, there is one package that is currently failing to build from CPAN (as of April 18, 2014), so we will install a patched version from Github.
 
-    cpanm --quiet git://github.com/skazakoff/moosex-getopt-usage.git
-    cpanm --quiet git://github.com/sestaton/Transposome.git
+```bash
+cpanm --quiet git://github.com/skazakoff/moosex-getopt-usage.git
+git clone https://github.com/sestaton/Transposome.git
+cd Transposome
+perl Makefile.PL
+make
+make test
+make install
+```
 
-Running those two commands should install Transposome without warnings, and you can test the installation by typing `transposome --help`.
-
+Running these commands should install Transposome without warnings, and you can test the installation by typing `transposome --help`. 
