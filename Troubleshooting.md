@@ -24,7 +24,7 @@ Edit the file `src/graph_binary.h` by commenting out the line "#include \<malloc
 If you attempt to analyze a very large number of sequences, it is possible that the clustering methods could consume all your computer's memory. The first thing to note is that it isn't necessary to analyze all of your reads to get an accurate result, and adding more data likely will not change the result. Here are a few suggestions for getting around these issues.
 
 1. In your configuration file, set the `in_memory` attribute to "0" for better memory conservation.
-2. Downsample your data. There are code examples listed in the section on [choosing the appropriate genome coverage](https://github.com/sestaton/Transposome/wiki/How-to-choose-the-appropriate-genome-coverage-for-Transposome) and in the [Tutorial](https://github.com/sestaton/Transposome/wiki/Tutorial#wiki-seqex1) section for sampling your sequence data.
+2. Downsample your data. There are code examples listed in the section on [choosing the appropriate genome coverage](https://github.com/sestaton/Transposome/wiki/How-to-choose-the-appropriate-genome-coverage-for-Transposome) and in the [Tutorial](https://github.com/sestaton/Transposome/wiki/API-Tutorial#wiki-seqex1) section for sampling your sequence data.
 
 ## Troubleshooting issues installing Perl dependencies
 
