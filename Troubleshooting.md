@@ -28,12 +28,29 @@ If you attempt to analyze a very large number of sequences, it is possible that 
 
 ## Troubleshooting issues installing Perl dependencies
 
-If running `perl Makefile.PL` generates no errors, then it is okay to proceed with building the package. If there are warnings about missing dependencies, you will need to install those first. Installing from CPAN can be problematic because building certain packages may fail. As an example, there is one package that is currently failing to build from CPAN (as of April 18, 2014), so we will install a patched version from Github.
+If running `perl Makefile.PL` generates no errors, then it is okay to proceed with building the package. If there are warnings about missing dependencies, you will need to install those first. Installing all the dependencies can be handled most easily with cpanminus. For example, 
 
 ```bash
-cpanm --quiet git://github.com/skazakoff/moosex-getopt-usage.git
 git clone https://github.com/sestaton/Transposome.git
 cd Transposome
+cpanm --installdeps .
+perl Makefile.PL
+make
+make test
+make install
+```
+
+Alternatively, you can use the CPAN shell that is shipped with Perl to install the dependencies. 
+
+```bash
+git clone https://github.com/sestaton/Transposome.git
+cd Transposome
+perl Makefile.PL
+## If you see a specific module is not installed, for example, DateTime,
+## you can install it with the following command (and likewise for other modules).
+## Note that the following command might need to be preceded by "sudo" if you
+## are using system Perl.
+perl -MCPAN -e 'install DateTime'
 perl Makefile.PL
 make
 make test
