@@ -47,7 +47,10 @@ git clone https://github.com/sestaton/Transposome.git
 cd Transposome
 perl Makefile.PL
 ## If you see a specific module is not installed, for example, DateTime,
-## you can install it with the following command (and likewise for other modules).
+## you can install it with the following command.
+## If there are multiple missing modules, just include them all in the same command,
+## for convenience.
+##
 ## Note that the following command might need to be preceded by "sudo" if you
 ## are using system Perl.
 perl -MCPAN -e 'install DateTime'
