@@ -34,7 +34,23 @@ The final thing to do is install NCBI BLAST+ if it is not alread installed. This
 sudo apt-get -y install ncbi-blast+
 ```
 
+## Installing Perl
+
+It is likely that Perl is already installed on your machine however, I recommend using the following approach to make installation easier and to avoid messing with the system Perl. This can be set up very easily using [perlbrew](http://perlbrew.pl/). Just copy the commands below in a terminal window.
+
+    \curl -L http://install.perlbrew.pl | bash
+    echo "source ~/perl5/perlbrew/etc/bashrc" >> ~/.bashrc
+    source ~/.bashrc
+    perlbrew install perl-5.20.1 -Dusethreads
+    perlbrew switch perl-5.20.1
+    perlbrew install-cpanm
+
+This will set up Perl in your home directory under the "perl5" directory and will ensure that you don't use the system Perl. The last command installs [cpanminus](https://metacpan.org/pod/distribution/App-cpanminus/bin/cpanm), a friendly package manager for Perl. At this point you install Transposome with one command:
+
+    cpanm git://github.com/sestaton/Transposome.git
+
+If you run into any issues with this command please follow the instructions under the "INSTALLATION" section of the README file, and see below.
+
 **RESOLVING ISSUES**
 
-Note that these instructions may have to be modified slightly depending on your operating system. If you run into any issues please let me know and I'll be happy to help. Alternatively, if you work out the method for installing these programs on another system, please let me know and I'll update this page.
-
+Note that these instructions may have to be modified slightly depending on your operating system. If you run into any issues please let me know and I'll be happy to help. 
