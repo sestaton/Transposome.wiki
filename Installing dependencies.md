@@ -28,10 +28,10 @@ You may want to keep this program in a custom location, but it must be in your P
 
 The program `formatdb` is also required, and it was compiled with the NCBI Toolkit above. Just add the ncbi '/bin' directory to your PATH so the programs can be found by Transposome. 
 
-The final thing to do is install BerkeleyDB and NCBI BLAST+, which can be done with the following command:
+The final thing to do is install NCBI BLAST+ if it is not alread installed. This can be done with the following command (assuming Ubuntu as the OS):
 
 ```
-sudo apt-get -y install libdb-dev libdb++-dev ncbi-blast+
+sudo apt-get -y install ncbi-blast+
 ```
 
 **RESOLVING ISSUES**
