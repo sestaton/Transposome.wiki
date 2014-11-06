@@ -45,7 +45,7 @@ It is likely that Perl is already installed on your machine however, I recommend
     perlbrew switch perl-5.20.1
     perlbrew install-cpanm
 
-This will set up Perl in your home directory under the "perl5" directory and will ensure that you don't use the system Perl. The last command installs [cpanminus](https://metacpan.org/pod/distribution/App-cpanminus/bin/cpanm), a friendly package manager for Perl. At this point you install Transposome with one command:
+This will set up Perl in your home directory under the "perl5" directory and will ensure that you don't use the system Perl. The last command installs [cpanminus](https://metacpan.org/pod/distribution/App-cpanminus/bin/cpanm), a friendly package manager for Perl. At this point you can install Transposome with one command:
 
     cpanm git://github.com/sestaton/Transposome.git
 
