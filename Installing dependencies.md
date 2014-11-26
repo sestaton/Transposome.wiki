@@ -2,13 +2,14 @@ If any of the Transposome tests fail, it may be because you do not have all of t
 
 ##Linux
 
-To use Transposome, it must be possible to execute 32-bit binaries. On Ubuntu, the following command will install the required libraries:
+To use Transposome, it must be possible to execute 32-bit binaries and a C++ compiler is required. On Ubuntu, the following command will install the required libraries:
 
-    sudo apt-get install -y lib32z1
+    sudo apt-get install -y build-essential lib32z1
 
 On Fedora,
 
-    sudo yum install -y glibc.i686
+    sudo yum groupinstall "Development Tools"
+    sudo yum install -y glibc.i686 gcc-c++
 
 The final thing to do is install NCBI BLAST+ if it is not already installed (you can test your installation by typing `makeblastdb` and `blastn` to see if these programs are available). The installation can be done with the following command (assuming Ubuntu as the OS):
 
