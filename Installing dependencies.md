@@ -6,11 +6,17 @@ To use Transposome, it must be possible to execute 32-bit binaries. On Ubuntu, t
 
     sudo apt-get install -y lib32z1
 
-The final thing to do is install NCBI BLAST+ if it is not already installed. This can be done with the following command (assuming Ubuntu as the OS):
+On Fedora,
 
-```
-sudo apt-get -y install ncbi-blast+
-```
+    sudo yum install -y glibc.i686
+
+The final thing to do is install NCBI BLAST+ if it is not already installed (you can test your installation by typing `makeblastdb` and `blastn` to see if these programs are available). The installation can be done with the following command (assuming Ubuntu as the OS):
+
+    sudo apt-get -y install ncbi-blast+
+
+And on Fedora,
+
+    sudo yum install -y ncbi-blast+
 
 ## Installing Perl
 
