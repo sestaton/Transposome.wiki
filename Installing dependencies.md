@@ -4,7 +4,7 @@ If any of the Transposome tests fail, it may be because you do not have all of t
 
 To use Transposome, it must be possible to execute 32-bit binaries. On Ubuntu, the following command will install the required libraries:
 
-    sudo apt-get install -y zlib1z
+    sudo apt-get install -y lib32z1
 
 The final thing to do is install NCBI BLAST+ if it is not already installed. This can be done with the following command (assuming Ubuntu as the OS):
 
