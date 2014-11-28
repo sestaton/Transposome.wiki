@@ -22,4 +22,4 @@ That is, underscores instead of hyphens in the repeat name. This is not importan
 
 If, for example, you have a library of custom repeats for your species that you would like to use for annotation, you may format this data using the [format_database.pl](https://github.com/sestaton/transposome-scripts/blob/master/format_database.pl) script.
 
-Formatting the ID to remove certain characters (for example, "*" and "-") is important because RepBase identifiers by default will cause problems with BLAST+.
+Formatting the ID to remove certain characters (for example, "*" and "-") is important because RepBase identifiers by default will cause problems with BLAST+ (this is automatically handled by the format_database.pl script).
