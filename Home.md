@@ -6,3 +6,4 @@ For information on how to prepare your data to run the full analysis with Transp
   - [Troubleshooting](https://github.com/sestaton/Transposome/wiki/Troubleshooting)
   - [Installing dependencies](https://github.com/sestaton/Transposome/wiki/Installing-dependencies)
   - [Specifications and example usage](https://github.com/sestaton/Transposome/wiki/Specifications-and-example-usage)
+  - [Removing contaminants from the read set prior to analysis](https://github.com/sestaton/Transposome/wiki/Removing-contaminants-prior-to-analysis)
