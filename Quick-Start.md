@@ -1,4 +1,4 @@
-The use of the `transposome` is intended to be simple and fun, and there are no complicated options or arguments to learn. The only requirement is to edit the configuration file in the Transposome/config directory and pass this to the program `transposome`. Here is an example file:
+The use of the `transposome` is intended to be simple and fun, and there are no complicated options or arguments to learn. The only requirement is to edit the configuration file in the `Transposome/config` directory and pass this to the program `transposome`. Here is an example file:
 
     blast_input:
       - sequence_file:     sunflower_500k_interleaved.fasta
