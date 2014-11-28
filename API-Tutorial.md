@@ -33,7 +33,7 @@ for my $sample_size (qw(100_000 200_000 300_000 400_000 500_000)) {
     { local *STDOUT; open STDOUT, '>', $out; $sequtil->sample_seq; }
 }
 ```
-See also the page for [choosing the appropriate genome coverage](https://github.com/sestaton/Transposome/wiki/How-to-choose-the-appropriate-genome-coverage-for-Transposome) for more discussion of sampling reads.
+See also the page for [choosing the appropriate genome coverage](https://github.com/sestaton/Transposome/wiki/How-to-choose-the-appropriate-genome-coverage-for-Transposome) for more discussion of sampling reads. Note the numbers may be given as "100_000" for readability, or simply as "100000."
 
 <pre ></pre>2. Store sequences for easy retrieval<a id="seqex2"></a>
 
