@@ -24,7 +24,7 @@ If we save this as *transposome_config.yml*, then we would run `transposome` as 
 
     transposome --config transposome_config.yml
 
-All of the results will be in the output directory that is specified in the configuration file. Note the sequence number may be given as "100_000" for readability, or simply as "100000."
+All of the results will be in the output directory that is specified in the configuration file. Note the sequence number may be given as "100_000" for readability, or simply as "100000." Depending on how distant the reference set of TEs being used for annotation may be, it is advisable to adjust the blast evalue thresholds appropriately (raise for more distantly related and lower for closely related species).
 
 **ON NAMING RESULTS**
 
