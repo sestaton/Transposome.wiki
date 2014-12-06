@@ -30,6 +30,10 @@ All of the results will be in the output directory that is specified in the conf
 
 Try to give the results and output directory descriptive identifiers that can be easily distinguished between runs. In the example above, there is some minimal information used to name the output where the species name, run parameters for calculating pairwise matches, and the number of sequence reads are used to describe the results.
 
+**ON CHOOSING THE NUMBER OR READS TO ANALYZE**
+
+In the publication (to be added soon), we show that very little is gained from sampling over 1 million reads for most species. It is therefore advised that users start with 100,000 reads (or even less), and monitor the computational resource usage and also the annotation results. Transposome runs pretty fast, so it is easy to add more reads and compare how this influences the annotation results. In many cases, I have observed that analyzing many millions of reads adds no more information than analyzing a few hundred thousand, it just makes the analysis take much longer and uses more resources. **So, be very careful choosing the number of reads, you can also add more, and don't start with millions without a good reason to do so.**
+
 **FURTHER READING**
 
 See the section on [setting the appropriate thread level](https://github.com/sestaton/Transposome/wiki/Choosing-the-appropriate-thread-level) for how to choose the optimal values for the `thread`, `cpu`, and `sequence_num` entries in the configuration file. Also, be sure to read the section on [creating the correct repeat database format](https://github.com/sestaton/Transposome/wiki/Creating-the-correct-database-format-for-Transposome) for annotation before getting started. 
