@@ -21,7 +21,7 @@ And on Fedora,
 
 ## Installing Perl
 
-It is likely that Perl is already installed on your machine however, I recommend using the following approach to make installation easier and to avoid messing with the system Perl. This can be set up very easily using [perlbrew](http://perlbrew.pl/). Just copy the commands below in a terminal window.
+It is likely that Perl is already installed on your machine however, I recommend using the following approach to make installation easier and to avoid messing with the system Perl. This can be set up very easily using [perlbrew](http://perlbrew.pl/). Just copy the commands below in a terminal window (one at a time).
 
     \curl -L http://install.perlbrew.pl | bash
     echo "source ~/perl5/perlbrew/etc/bashrc" >> ~/.bashrc
