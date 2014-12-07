@@ -26,7 +26,7 @@ It is likely that Perl is already installed on your machine however, I recommend
     \curl -L http://install.perlbrew.pl | bash
     echo "source ~/perl5/perlbrew/etc/bashrc" >> ~/.bashrc
     source ~/.bashrc
-    perlbrew install perl-5.20.1 -Dusethreads
+    perlbrew --force install perl-5.20.1 -Dusethreads
     perlbrew switch perl-5.20.1
     perlbrew install-cpanm
 
