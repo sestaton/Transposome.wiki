@@ -4,7 +4,7 @@ All sequence data contain regions of low quality and it is strongly advised that
 
 **LENGTH TRIMMING**
 
-The PRINSEQ tool will allow you to specify a lower length threshold when trimming. It is a good idea to remove very short sequences, e.g. less than 50 bp, because will produce lower confidence connections. Also, having sequences that are very short may produce warnings from BLAST (if the sequence is smaller than the word size).
+The PRINSEQ tool will allow you to specify a lower length threshold when trimming. It is a good idea to remove very short sequences, e.g. less than 50 bp, because these short reads will produce lower confidence connections. Also, having sequences that are very short may produce warnings from BLAST (if the sequence is smaller than the word size).
 
 **CONTAMINANT REMOVAL**
 
