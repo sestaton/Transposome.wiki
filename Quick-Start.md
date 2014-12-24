@@ -32,7 +32,7 @@ Try to give the results and output directory descriptive identifiers that can be
 
 **ON CHOOSING THE NUMBER OR READS TO ANALYZE**
 
-In the publication (to be added soon), we show that very little is gained from sampling over 1 million reads for most species. It is therefore advised that users start with 100,000 reads (or even less), and monitor the computational resource usage and also the annotation results. Transposome runs pretty fast, so it is easy to add more reads and compare how this influences the annotation results. In many cases, I have observed that analyzing many millions of reads adds no more information than analyzing a few hundred thousand, it just makes the analysis take much longer and uses more resources. **So, be very careful choosing the number of reads, you can also add more, and don't start with millions of reads without a good reason to do so.**
+In the publication (to be added soon), we show that very little is gained from sampling over 1 million reads for most species. It is therefore advised that users start with 100,000 reads (or even less), and monitor the computational resource usage and also the annotation results. Transposome runs pretty fast, so it is easy to add more reads and compare how this influences the annotation results. In many cases, I have observed that analyzing many millions of reads adds no more information than analyzing a few hundred thousand, it just makes the analysis take much longer and uses more resources. **So, be very careful choosing the number of reads, you can always add more. It is not a good idea to start with millions of reads without a good reason to do so.**
 
 **FURTHER READING**
 
