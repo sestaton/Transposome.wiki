@@ -96,7 +96,20 @@ Note that "queue" would have to be a real queue name, and we specify 4 threads s
 --------------------------------------------------------------------------------------------------------------
 ###Transposome annotations
 
-The above command shows that the `transposome` command will produce 13 files and 2 directories in the output directory specified. This may seem overwhelming at first, but note that one of these files contains a summary of the repeat content of the genome and all the other files are there for analyzing features of specific clusters, or inspecting the annotation results, for example. Let's look at the annotation summary file first, since this is file that contains the most interesting results.
+The above command shows that the `transposome` command will produce 13 files and 2 directories in the output directory specified. This may seem overwhelming at first, but note that one of these files contains a summary of the repeat content of the genome and all the other files are there for analyzing features of specific clusters, or inspecting the annotation results, for example. First, let's look at the log file for the annotation results:
+
+    $ grep Results maize_transposome_results_out_100k_8-21/maize_log_100k_8-21.txt
+    INFO - Results - Total sequences:                        100000
+    INFO - Results - Total sequences clustered:              70003
+    INFO - Results - Total sequences unclustered:            29997
+    INFO - Results - Repeat fraction from clusters:          0.70003
+    INFO - Results - Singleton repeat fraction:              0.430576390972431
+    INFO - Results - Total repeat fraction:                  0.82919
+    INFO - Results - Total repeat fraction from annotations: 0.627816414749592    
+
+Most of these metrics are self-explanatory, however, there are two numbers that should be carefully considered. The "repeat fraction from annotations" tells you what percentage of repeats were identified based on the reference library while the "repeat fraction from clusters" tells you the actual repeat percentage in the genome based solely on similarity within the genome. The difference in these two numbers tells you the amount of potential repeats identified. Since we used a repeat library for maize, these numbers are almost the same, as you would expect. If these numbers are very different, that indicates the genome being analyzed is quite different from the reference set.
+
+Now let's look at the annotation summary file since this is file that contains the most interesting results.
 
     $ head -3 maize_cluster_report_100k_8-21_annotations_summary.tsv
     ReadNum	Superfamily	Family	ReadCt/ReadsWithHit	HitPerc	GenomePerc
