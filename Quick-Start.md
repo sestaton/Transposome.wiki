@@ -2,6 +2,7 @@ The use of the `transposome` is intended to be simple and fun, and there are no 
 
     blast_input:
       - sequence_file:     sunflower_500k_interleaved.fasta
+      - sequence_format:   fasta
       - sequence_num:      25_000
       - cpu:               2
       - thread:            12
