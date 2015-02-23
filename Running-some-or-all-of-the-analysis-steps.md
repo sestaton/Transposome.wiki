@@ -1,6 +1,3 @@
-Analysis steps
-=============
-
 It is possible to choose the type of analysis to perform instead of the default, which is to run the full analysis. Options are 'all', 'blast', 'findpairs', 'cluster', and 'annotation'.
 
 Analysis type | Description
