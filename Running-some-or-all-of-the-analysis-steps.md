@@ -5,7 +5,8 @@ Analysis type | Description
 all               |    Run the full analysis from beginning to end, logging progress of each step.
 blast             |    Run only the all-vs-all BLAST comparison.
 findpairs         |    Parse the all-vs-all BLAST report and find best scoring pairwise matches (to be used in graph construction).
-cluster           |    Perform the clustering step with the pairwise matches.    annotation            Run the annotation procedures on a directory cluster FASTA files.
+cluster           |    Perform the clustering step with the pairwise matches.
+annotation        |    Run the annotation procedures on a directory cluster FASTA files.
 
 #Why do the analysis in a step-wise fashion?
 
