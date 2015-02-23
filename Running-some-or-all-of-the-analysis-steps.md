@@ -10,7 +10,7 @@ annotation        |    Run the annotation procedures on a directory cluster FAST
 
 #Why do the analysis in a step-wise fashion?
 
-The BLAST step can be greatly accelerated by running on a machine with a large number of processors, but the 'findpairs' and 'cluster' steps often require a large amount of computer memory. For this reason, it is best to separate the steps so you can run the BLAST on a computer node with a large number of CPUs availabe, then send the 'findpairs' and 'cluster' steps to a high memory machine.
+The BLAST step can be greatly accelerated by running on a machine with a large number of processors, but the 'findpairs' and 'cluster' steps often require a large amount of computer memory. For this reason, it is best to separate the steps so you can run the BLAST analysis on a computer node with a large number of CPUs availabe, then send the 'findpairs' and 'cluster' steps to a high memory machine.
 
 #Examples
 
