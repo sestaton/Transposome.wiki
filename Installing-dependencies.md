@@ -26,8 +26,8 @@ It is likely that Perl is already installed on your machine however, I recommend
     \curl -L http://install.perlbrew.pl | bash
     echo "source ~/perl5/perlbrew/etc/bashrc" >> ~/.bashrc
     source ~/.bashrc
-    perlbrew --force install perl-5.20.1 -Dusethreads
-    perlbrew switch perl-5.20.1
+    perlbrew --force install perl-5.20.2 -Dusethreads
+    perlbrew switch perl-5.20.2
     perlbrew install-cpanm
 
 This will set up Perl in your home directory under the "perl5" directory and will ensure that you don't use the system Perl. The last command installs [cpanminus](https://metacpan.org/pod/distribution/App-cpanminus/bin/cpanm), a friendly package manager for Perl. At this point you can install Transposome with one command (assuming you followed the steps above to install the dependencies):
