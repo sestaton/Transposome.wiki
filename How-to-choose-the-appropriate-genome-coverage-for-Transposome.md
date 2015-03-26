@@ -9,6 +9,7 @@ Here is a simple script to sample your data with Transposome (let's call it samp
 
 use strict;
 use warnings;
+use Transposome::SeqUtil;
 
 my $usage = "$0 seqfile.fas num > seqfile_sampled.fas\n";
 my $infile = shift or die $usage;
