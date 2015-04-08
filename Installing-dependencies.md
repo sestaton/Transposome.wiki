@@ -1,6 +1,6 @@
 If any of the Transposome tests fail, it may be because you do not have all of the dependencies installed. If you are unsure, just try to install Transposome and see if it is successful.
 
-<iframe src="//widgets.stratopan.com/wheel?q=Transposome-0.09.4" width="720" height="620" frameborder="0"></iframe>
+<iframe src="//widgets.stratopan.com/sestaton/wheel?q=Transposome-0.09.4" width="720" height="620" frameborder="0"></iframe>
 
 ##Linux
 
