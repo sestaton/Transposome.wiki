@@ -112,26 +112,26 @@ Most of these metrics are self-explanatory, however, there are two numbers that 
 Now let's look at the annotation summary file since this is file that contains the most interesting results.
 
     $ head -3 maize_cluster_report_100k_8-21_annotations_summary.tsv
-    ReadNum	Superfamily	Family	ReadCt/ReadsWithHit	HitPerc	GenomeFrac
-    100000	Copia	RLC_ji	8779/45004	0.195071549196	0.135699572482705
-    100000	Copia	RLC_opie	6609/45004	0.146853613012	0.102157247355668
+    ReadNum	Superfamily	Family	GenomeFraciton
+    100000	Copia	RLC_ji	0.135699572482705
+    100000	Copia	RLC_opie	0.102157247355668
 
 The annotation summary file contains list of repeat families ordered by genomic abundance, with the top line giving the most abundant family. Below is an explanation of each field in this file.
 
-ReadNum | Superfamily | Family | ReadCt/ReadsWithHit | HitPerc | GenomeFrac
---- | --- | --- | --- | --- | ---
-The number of input reads to the analysis | The superfamily of the family for that level of genomic abundance       | The transposable element family for that level of genomic abundance | The exact number of reads for that family and the total number of reads with an annotation | The percent of clustered reads with an annotation       | The genomic abundance (fraction) of that family, corrected for by the number of singletons
+ReadNum | Superfamily | Family | GenomeFraction
+--- | --- | --- | ---
+The number of input reads to the analysis | The TE superfamily for that level of genomic abundance | The TE family for that level of genomic abundance | The genomic abundance (fraction) of that family, corrected for by the number of singletons
 
 The next file is the cluster annotations file.
 
     $ head -3 maize_cluster_report_100k_8-5_annotations.tsv 
-    Cluster	Read_count	Type	Class	Superfamily	Family	Top_hit	Top_hit_frac
+    Cluster	Read_count	Type	Class	Superfamily	Family	Top_hit	Top_hit_genome_fraction
     singletons	13430	transposable_element	ltr_retrotransposon	Copia	RLC_giepum	    RLC_giepum_AC211251-11074	0.04
     CL1	1566	transposable_element	ltr_retrotransposon	Copia	RLC_ji	RLC_ji_AC213834-12382	0.11
 
 This file gives a listing of annotations for each cluster in descending order by size, with the singleton sequences typically being more abundant than the largest cluster (as shown above). Below are the specifications for this file:
 
-Cluster | Read_count | Type | Class | Superfamily | Family | Top_hit | Top_hit_frac
+Cluster | Read_count | Type | Class | Superfamily | Family | Top_hit | Top_hit_genome_fraction
 --- | --- | --- | --- | --- | --- | --- | ---
 The cluster name, where CL stands for "cluster" and the number is the cluster number | The number of sequence reads in the cluster | The most repeat type that cluster | The TE class | The TE superfamily | The TE family |  The top BLAST hit of the cluster | The fraction of the cluster that is the top hit specifically
 
