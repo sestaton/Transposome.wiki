@@ -112,7 +112,7 @@ Most of these metrics are self-explanatory, however, there are two numbers that 
 Now let's look at the annotation summary file since this is file that contains the most interesting results.
 
     $ head -3 maize_cluster_report_100k_8-21_annotations_summary.tsv
-    ReadNum	Superfamily	Family	GenomeFraciton
+    ReadNum	Superfamily	Family	GenomeFraction
     100000	Copia	RLC_ji    0.135699572482705
     100000	Copia	RLC_opie	  0.102157247355668
 
