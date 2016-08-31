@@ -113,8 +113,8 @@ Now let's look at the annotation summary file since this is file that contains t
 
     $ head -3 maize_cluster_report_100k_8-21_annotations_summary.tsv
     ReadNum	Superfamily	Family	GenomeFraciton
-    100000	Copia	RLC_ji0.135699572482705
-    100000	Copia	RLC_opie	0.102157247355668
+    100000	Copia	RLC_ji    0.135699572482705
+    100000	Copia	RLC_opie	  0.102157247355668
 
 The annotation summary file contains list of repeat families ordered by genomic abundance, with the top line giving the most abundant family. Below is an explanation of each field in this file.
 
