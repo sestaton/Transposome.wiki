@@ -15,7 +15,21 @@ The final thing to do is install NCBI BLAST+ if it is not already installed (you
 On RHEL/Fedora, the same steps are listed below:
 
     sudo yum groupinstall "Development Tools"
-    sudo yum install -y glibc.i686 gcc-c++ ncbi-blast+
+    sudo yum install -y glibc.i686 gcc-c++
+
+Note for CentOS users: 
+
+All of the above commands for RHEL will work on CentOS except for the ncbi-blast+ package. Please install this package separately from the [NCBI downloads page](http://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastDocs&DOC_TYPE=Download) copying the binaries to somewhere in your PATH (e.g., /usr/local/bin), or for regular users, just extend your PATH to the location of the BLAST+ 'bin' directory.
+
+If you run into issues with the above steps, it is likely that you are missing a dependency. In this case, download the latest [release](https://github.com/sestaton/Transposome/releases) and install manually (see the [troubleshooting](https://github.com/sestaton/Transposome/wiki/Troubleshooting) page for more information) with the following commands.
+
+    tar xzf Transposome.tar.gz
+    cd Transposome
+    curl -L cpanmin.us | perl - --installdeps .
+    perl Makefile.PL
+    make
+    make test
+    make install 
 
 ## Installing Perl
 
