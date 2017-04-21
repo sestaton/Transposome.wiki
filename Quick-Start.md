@@ -1,4 +1,8 @@
-The first step to using Transposome is to edit the configuration file in the `Transposome/config` directory. You can also obtain the configuration file from the command line by typing `curl -sL https://git.io/bPVv > transposome_config.yml`. Next, edit the file *transposome_config.yml* and pass this to the program `transposome`.
+The first step to using Transposome is to edit the configuration file in the `Transposome/config` directory. You can also obtain the configuration file from the command line by typing the following: 
+
+    curl -sL https://git.io/bPVv > transposome_config.yml
+
+Next, edit the file *transposome_config.yml* and pass this to the program `transposome`.
 
 Here is an example file:
 
