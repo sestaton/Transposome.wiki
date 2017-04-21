@@ -1,4 +1,5 @@
 ### Table of Contents
+  - [Wiki Home](https://github.com/sestaton/Transposome/wiki)
   - [Quick Start](https://github.com/sestaton/Transposome/wiki/Quick-Start)
   - [API Tutorial](https://github.com/sestaton/Transposome/wiki/API-Tutorial)
   - [Troubleshooting](https://github.com/sestaton/Transposome/wiki/Troubleshooting)
