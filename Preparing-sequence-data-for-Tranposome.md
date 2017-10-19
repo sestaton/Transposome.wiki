@@ -12,7 +12,7 @@ Another issue with WGS data is that the read set will typically be comprised of 
 
 **PAIRED-END vs SINGLE-END READS**
 
-The indexing steps use everything in the FASTA/Q header up to the first space. That means for paired-end data you need to add the pair information if this is not included in the sequence name, and this applies to Illumina data in Casava 1.8+ format, as shown below.
+The indexing steps in the Transposome analysis process use everything in the FASTA/Q header up to the first space. That means for paired-end data you need to add the pair information if this is not included in the sequence name, and this applies to Illumina data in Casava 1.8+ format, as shown below.
 
     @EAS139:136:FC706VJ:2:2104:15343:197393 1:Y:18:ATCACG
 
