@@ -55,7 +55,7 @@ Here is a detailed description of this example configuration broken down by sect
 - cluster_log_file - (*string*) - This file will be used to store the clustering and annotation results. Note that all the annotation files will be generated from this file base name (Explained below). 
 
 --------------------------------------------------------------------------------------------------------------
-### Running transposome
+### Running Transposome
 
 The input sequence file and the repeat database are assumed to be in the working directory in the above example. The full PATH to those files must be specified if they are not in the working directory. Here is how we would execute `transposome` with the above configuration (which we will call "transposome_maize.yml"):
 
@@ -94,7 +94,7 @@ Note that "queue" would have to be a real queue name, and we specify 4 threads s
     SRR486236_trimmed_filteredall_100k_interl_allvall_blast_louvain.tree.log
 
 --------------------------------------------------------------------------------------------------------------
-###Transposome annotations
+### Transposome annotations
 
 The above command shows that the `transposome` command will produce 13 files and 2 directories in the output directory specified. This may seem overwhelming at first, but note that one of these files contains a summary of the repeat content of the genome and all the other files are there for analyzing features of specific clusters, or inspecting the annotation results, for example. First, let's look at the log file for the annotation results:
 
@@ -151,7 +151,7 @@ The TE family name | The number of singleton reads | The percentage of all the s
 The annotation files described thus far are of primary interest, and what is described next are files related to the clustering results. Note that unless you are interested in the implementation details of Transposome, or are interested in diagnosing your results, what follows will be of limited use. 
 
 --------------------------------------------------------------------------------------------------------------
-##Clustering results
+### Clustering results
 
 There are seven files that are produced during the all vs. all BLAST comparison and clustering process. The first file (ending with "*.bln) is simply a tab-delimited BLAST file and this format is described elsewhere. This file is provided for advanced users who may wish to adjust the pair-finding process without redoing the entire BLAST process.
 
