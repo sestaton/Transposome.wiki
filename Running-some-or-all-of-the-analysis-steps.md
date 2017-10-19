@@ -8,11 +8,11 @@ findpairs         |    Parse the all-vs-all BLAST report and find best scoring p
 cluster           |    Perform the clustering step with the pairwise matches.
 annotation        |    Run the annotation procedures on a directory cluster FASTA files.
 
-#Why do the analysis in a step-wise fashion?
+### Why do the analysis in a step-wise fashion?
 
 The BLAST step can be greatly accelerated by running on a machine with a large number of processors, but the 'findpairs' and 'cluster' steps often require a large amount of computer memory. For this reason, it is best to separate the steps so you can run the BLAST analysis on a computer node with a large number of CPUs availabe, then send the 'findpairs' and 'cluster' steps to a high memory machine.
 
-#Examples
+### Examples
 
 1) Run the full analysis. In this case, only the configuration file is required.
 
