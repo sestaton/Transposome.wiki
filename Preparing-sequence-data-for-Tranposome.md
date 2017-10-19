@@ -16,7 +16,7 @@ The indexing steps in the Transposome analysis process use everything in the FAS
 
     @EAS139:136:FC706VJ:2:2104:15343:197393 1:Y:18:ATCACG
 
-The above format will not work as designed. The following format (Casava 1.3+) is what is required (e.g., the previous example would look like: `@EAS139:136:FC706VJ:2:2104:15343:197393/1`). You can easily add the information for each pair with the [Pairfq](https://github.com/sestaton/Pairfq) tool as shown below. For the forward (first) pair,
+The above format will work, but will cause issues with indexing and merging clusters so it is best to reformat this data. The following format (Casava 1.3+) is what is required (e.g., the previous example would look like: `@EAS139:136:FC706VJ:2:2104:15343:197393/1`). You can easily add the information for each pair with the [Pairfq](https://github.com/sestaton/Pairfq) tool as shown below. For the forward (first) pair,
 
     pairfq addinfo -i s_1_1_sample_500k.fq.gz -o s_1_1_sample_500k_pair.fq.gz -p 1 -c gzip
 
