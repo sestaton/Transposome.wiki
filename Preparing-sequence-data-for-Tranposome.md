@@ -18,15 +18,15 @@ The indexing steps use everything in the FASTA/Q header up to the first space. T
 
 You can easily add the information for each pair with the [Pairfq](https://github.com/sestaton/Pairfq) tool as shown below. For the forward (first) pair,
 
-    pairfq addinfo -i s_1_1_sample_500k.fq -o s_1_1_sample_500k_pair.fq -p 1
+    pairfq addinfo -i s_1_1_sample_500k.fq.gz -o s_1_1_sample_500k_pair.fq.gz -p 1 -c gzip
 
 And, for the reverse (second) pair,
 
-    pairfq addinfo -i s_1_2_sample_500k.fq -o s_1_2_sample_500k_pair.fq -p 2
+    pairfq addinfo -i s_1_2_sample_500k.fq.gz -o s_1_2_sample_500k_pair.fq.gz -p 2 -c gzip
 
 Next, interleave for the analysis (again, using Paifq):
 
-    pairfq joinpairs -f s_1_1_trimmed_p.fq -r s_1_2_trimmed_p.fq -o s_1_interl.fq
+    pairfq joinpairs -f s_1_1_sample_500k_pair.fq.gz -r s_1_2_sample_500k_pair.fq.gz -o s_1_sample_1m_interl.fq.gz -c gzip
 
 You can find out more about this tool on the [Pairfq github](https://github.com/sestaton/Pairfq) page or the site [wiki](https://github.com/sestaton/Pairfq/wiki) page.
 
