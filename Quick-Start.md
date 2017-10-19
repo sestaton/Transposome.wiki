@@ -1,4 +1,6 @@
-The first step to using Transposome is to edit the configuration file in the `Transposome/config` directory. You can also obtain the configuration file from the command line by typing the following: 
+The first step to using Transposome is make sure your data is in the [expected format](https://github.com/sestaton/Transposome/wiki/Preparing-sequence-data-for-Tranposome) and free of contaminants like excessive rDNA or organellar sequences which can inflate estimates of repeat levels in the genome.
+
+Next, edit the configuration file in the `Transposome/config` directory. You can also obtain the configuration file from the command line by typing the following: 
 
     curl -sL https://git.io/bPVv > transposome_config.yml
 
