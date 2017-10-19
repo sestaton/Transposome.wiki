@@ -29,3 +29,5 @@ Next, interleave for the analysis (again, using Paifq):
     pairfq joinpairs -f s_1_1_trimmed_p.fq -r s_1_2_trimmed_p.fq -o s_1_interl.fq
 
 You can find out more about this tool on the [Pairfq github](https://github.com/sestaton/Pairfq) page or the site [wiki](https://github.com/sestaton/Pairfq/wiki) page.
+
+Note that this step is not necessary for single-end data. However, for short, paired-end data, the cluster merging process of Transposome, which is one of the main improvements over RepeatExplorer, will not work without the pair information provided in the sequence name. There will also be warnings during the cluster merging process if this information is not found.
