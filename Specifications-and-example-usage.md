@@ -1,7 +1,7 @@
 This guide describes the files and formats produced by Transposome. The naming convention for the output files is chosen by the user, and is taken from the configuration file. First, we will look at a configuration file and describe each field. Next, we will execute the program `transposome` provided the configuration we will use, and then we will take a look at each file generated. 
 
 --------------------------------------------------------------------------------------------------------------
-###Configuration
+### Configuration
 
 Here is an example configuration file:
 
