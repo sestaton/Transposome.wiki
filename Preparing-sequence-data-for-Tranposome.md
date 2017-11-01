@@ -12,11 +12,15 @@ Another issue with WGS data is that the read set will typically be comprised of 
 
 **PAIRED-END vs SINGLE-END READS**
 
-The indexing steps in the Transposome analysis process use everything in the FASTA/Q header up to the first space. That means for paired-end data you need to add the pair information if this is not included in the sequence name, and this applies to Illumina data in Casava 1.8+ format, as shown below.
-
+The indexing and clustering steps in Transposome use the read pair information in the FASTA/Q header. That means for paired-end data you need to have the FASTA/Q data in the expected formats. The commonly used Casava 1.8+ format as shown below
+ 
     @EAS139:136:FC706VJ:2:2104:15343:197393 1:Y:18:ATCACG
 
-The above format will technically work, but will cause issues with indexing and merging clusters so it is best to reformat this data. The Casava 1.3+ format is what is required (e.g., the previous example would look like: `@EAS139:136:FC706VJ:2:2104:15343:197393/1`). You can easily add the information for each pair with the [Pairfq](https://github.com/sestaton/Pairfq) tool as shown below. For the forward (first) pair,
+or the Casava 1.3+ format (below) is what is expected.  
+
+    @EAS139:136:FC706VJ:2:2104:15343:197393/1
+
+Almost all sequencing platforms generate this format, so unless you are using a custom format (like from the SRA) there is no formatting required. If the read pair information is missing, you can easily add the information for each pair with the [Pairfq](https://github.com/sestaton/Pairfq) tool as shown below. For the forward (first) pair,
 
     pairfq addinfo -i s_1_1_sample_500k.fq.gz -o s_1_1_sample_500k_pair.fq.gz -p 1 -c gzip
 
